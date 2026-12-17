@@ -27,14 +27,14 @@ const MAIN_TOWNS = 'Lafayette, Louisville, Superior, Erie, Boulder, Broomfield a
 const HIDDEN = new Set(['additions', 'adus', 'decks']);
 // Hand-written titles/descriptions for the main pages. Project pages are built from their Location + Scope.
 const SEO = {
-  index: ['Design + Build Remodeling in Lafayette, Louisville & Boulder, CO | Quest Construction',
-    `Kitchen, bath, basement and whole-home remodeling by Quest Construction, a design + build remodeler serving ${MAIN_TOWNS}, Colorado.`],
+  index: ['Design-Build Remodeling in Lafayette, Louisville & Boulder, CO | Quest Construction',
+    `Kitchen, bath, basement and whole-home remodeling by Quest Construction, a design-build contractor serving ${MAIN_TOWNS}, Colorado.`],
   about: ['About Quest Construction | Remodeling Contractor in Lafayette, CO',
     `Meet Quest Construction, a Lafayette, Colorado remodeling contractor building kitchens, baths and basements across ${MAIN_TOWNS}.`],
   contact: ['Schedule a Remodeling Consultation | Quest Construction, Lafayette, CO',
     `Call or text 720-539-2079 or send a message to plan your remodel. Serving ${MAIN_TOWNS}, Colorado.`],
-  'design-partners': ['Design + Build Remodeling with Partner Designers | Quest Construction, Lafayette, CO',
-    `How design + build works at Quest Construction: one team from walk-through to finish, with an independent designer matched to your style. Serving ${MAIN_TOWNS}, CO.`],
+  'design-partners': ['Design Partners | Quest Construction, Lafayette, CO',
+    'Quest Construction builds with partner designers and with homeowners who bring their own design, across Boulder County and the north Denver suburbs.'],
   projects: ['Remodeling Projects in Boulder County, CO | Quest Construction',
     `Finished kitchens, baths, basements and whole-home remodels by Quest Construction in ${MAIN_TOWNS}, Colorado.`],
   'now-building': ['Now Building: Current Remodels | Quest Construction',
