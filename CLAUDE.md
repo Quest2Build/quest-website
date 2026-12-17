@@ -37,4 +37,8 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Target: switch the domain before Christmas 2026 (week of Dec 21), once Jim approves the preview.
 - No client names/last names on the site; project nicknames + town only.
 - Partner-designed wording; no designer names.
+- Label: Quest is "design + build" (with partner designers), NOT a design-build firm. Clients sign one contract with
+  the designer and a separate one with Quest. Use "design-build" only in comparison sentences (e.g. "the ease of a
+  design-build firm, with an independent designer in your corner"), never as Quest's label (Dec 17 2026).
+- No prices or ballpark numbers anywhere on the site (Dec 17 2026).
 - Ask before publishing big changes; small photo adds are fine, then tell him what changed.
