@@ -19,8 +19,12 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   directly to the `_src/project/*.dc.html` sources (div.q-info), so re-copying a page from the mockup drops it.
 - Contact form posts to Web3Forms (api.web3forms.com/submit, public access key in Contact.dc.html, delivers to
   quest2build@gmail.com). 20s timeout; on failure it shows phone/email. FormSubmit was dropped (it hung).
-- Still to do before the domain switch: redirects for old Topline URLs, sitemap/robots, business schema + share
-  images, town-based page titles, Google Search Console. Launch checklist: project file launch/launch-checklist.md.
+- Search basics (Dec 17): build.mjs writes town-focused titles/descriptions (hand-written SEO map for main pages;
+  project pages built from their Location + Scope), canonical + share (og) tags, business JSON-LD on home/about/contact,
+  sitemap.xml and robots.txt. All absolute URLs use SITE (default https://questconstructionltd.com/). Hidden pages
+  (additions, adus, decks) get noindex and stay out of the sitemap; remove them from HIDDEN when Jim shows them.
+- Still to do before/at the domain switch: redirects for old Topline URLs (need the exact old URLs), Google Search
+  Console + submit sitemap after the switch. Launch checklist: project file launch/launch-checklist.md.
 
 ## Rules from Jim
 - Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Erie, Boulder, Broomfield, Gunbarrel
