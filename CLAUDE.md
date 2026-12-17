@@ -12,14 +12,19 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Images: copy `_src/project/img/*` to `img/` in the repo root. `/_blob/<id>` uploads from the artifact must be fetched
   with read_asset and listed in `img/blobs.json` ({id: filename}).
 
-## Status (Dec 16 2026)
-- Hosting + push tested OK.
-- Engine (build.mjs + dc-runtime.js) renders all 49 pages; not yet published.
-- Photos: 51 of ~181 copied into `_src/project/img`; remaining batches are listed in `_src/tools/batches.json`
-  (batch 0 done). Blob uploads (~33, incl. logo 95c7b4655490b4f224a0bd52c25af0a4) not fetched yet.
+## Status (Dec 17 2026)
+- All 49 pages built and published to the preview (repo root). All photos + 33 blob uploads are in `img/`
+  (blobs mapped in `img/blobs.json`; logo = img/logo.png; favicon/apple-touch-icon made from it).
+- Footer on every page has Contact, Hours and Areas we serve (main towns incl. Gunbarrel first). This was added
+  directly to the `_src/project/*.dc.html` sources (div.q-info), so re-copying a page from the mockup drops it.
+- Contact form posts to FormSubmit (formsubmit.co/ajax/quest2build@gmail.com). The first real submission sends Jim
+  an activation email he must click once; nothing arrives until then.
+- Still to do before the domain switch: redirects for old Topline URLs, sitemap/robots, business schema + share
+  images, town-based page titles, Google Search Console. Launch checklist: project file launch/launch-checklist.md.
 
 ## Rules from Jim
-- Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Erie, Boulder, Broomfield.
+- Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Erie, Boulder, Broomfield, Gunbarrel
+  (Jim works a lot in Gunbarrel).
 - Footer "Areas we serve" (all of these): Lafayette, Louisville, Superior, Boulder, Broomfield, Erie, Gunbarrel, Niwot,
   Westminster, Thornton, Northglenn, Frederick, Firestone, Dacono, Longmont, Arvada.
 - Footer hours (from old site): Mon–Sat 7:00am–5:00pm, Sunday closed. Phone 720-539-2079, quest2build@gmail.com,

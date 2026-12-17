@@ -60,7 +60,7 @@ for (const f of files) {
   const desc = (() => {
     const { document } = parseHTML(`<div>${pre}</div>`);
     const p = [...document.querySelectorAll('p')].map((x) => x.textContent.trim()).find((t) => t.length > 60);
-    return p ? p.slice(0, 155).replace(/"/g, '&quot;') : 'Quest Construction — design + build remodeling in Lafayette, Louisville, Erie and Superior, Colorado.';
+    return p ? p.slice(0, 155).replace(/"/g, '&quot;') : 'Quest Construction — design + build remodeling in Lafayette, Louisville, Superior, Erie, Boulder, Broomfield and Gunbarrel, Colorado.';
   })();
   const out = `<!doctype html>
 <html lang="en">
@@ -70,6 +70,7 @@ for (const f of files) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 ${helmet.trim()}
 <style>template{display:none}</style>
 </head>
