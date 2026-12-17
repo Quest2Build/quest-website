@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quest Construction — Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;color:#1F2328;font-family:'Jost',system-ui,sans-serif;}
+a{color:#1F2328;}a:hover{color:#5A5F66;}
+@media (max-width: 900px){.hw-hdr{display:none !important;}}
+</style>
+</helmet>
+<div style="position: relative; min-width: 0;">
+
+<sc-if value="{{sideBand}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: fixed; top: 0; bottom: 0; left: 0; width: 6px; background: {{accent}}; z-index: 60;"></div>
+</sc-if>
+
+<header style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; box-shadow: 0 1px 0 rgba(31,35,40,.08);">
+<div style="padding: 18px 32px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<a href="Main.dc.html" aria-label="Quest Construction home" style="text-decoration: none; display: flex; align-items: center; gap: 14px;">
+<img src="/_blob/95c7b4655490b4f224a0bd52c25af0a4" alt="" style="height: 46px; width: auto;">
+<span style="display: flex; flex-direction: column; line-height: 1;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; letter-spacing: 0.18em;">QUEST</span>
+<span style="font-size: 10px; letter-spacing: 0.32em; margin-top: 4px;">CONSTRUCTION LTD.</span>
+</span>
+</a>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="position: relative; display: inline-flex;"><a href="Contact.dc.html" style="text-decoration: none; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid currentColor; padding: 12px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Schedule a Consultation</a><a class="hw-hdr" href="RealEstate.dc.html" style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; text-align: center; text-decoration: none; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: inherit; opacity: 0.75; white-space: nowrap; padding: 2px 0;">Buying or selling?</a></div>
+<button type="button" onClick="{{toggleSide}}" aria-label="Menu" aria-expanded="{{sideOpenStr}}" style="background: none; border: none; cursor: pointer; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: #1F2328;"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="0" y1="1" x2="26" y2="1"></line><line x1="0" y1="9" x2="26" y2="9"></line><line x1="0" y1="17" x2="26" y2="17"></line></svg></button>
+</div>
+</div>
+</header>
+<sc-if value="{{sideOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main menu" style="position: fixed; top: 98px; right: 24px; z-index: 55; background: #FFFFFF; box-shadow: 0 18px 50px rgba(31,35,40,.16); padding: 24px 36px 28px; display: flex; flex-direction: column; gap: 0; min-width: 280px; max-height: calc(100vh - 124px); overflow-y: auto; box-sizing: border-box;">
+<a href="Main.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Home</a>
+<a href="About.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">About</a>
+<a href="Designers.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Design Partners</a>
+<a href="Vision.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Your Vision – Our Build</a>
+<a href="VisionKitchens.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Kitchens</a>
+<a href="VisionBaths.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Baths</a>
+<a href="Projects.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Projects</a>
+<a href="CatKitchens.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Kitchens</a>
+<a href="CatBaths.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Baths</a>
+<a href="CatWhole.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Whole Home</a>
+<a href="CatBasements.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Basements</a>
+<sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><a href="CatAdditions.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Additions <span style="font-size: 10px; letter-spacing: 0.16em; color: #A0662B;">· hidden</span></a></sc-if>
+<sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><a href="CatADUs.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">ADUs <span style="font-size: 10px; letter-spacing: 0.16em; color: #A0662B;">· hidden</span></a></sc-if>
+<sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><a href="CatDecks.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Decks <span style="font-size: 10px; letter-spacing: 0.16em; color: #A0662B;">· hidden</span></a></sc-if>
+<a href="Now.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Now Building</a>
+<a href="RealEstate.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Buying or Selling?</a>
+<a href="https://www.google.com/search?q=Quest+Construction+Ltd#lrd=0x41ad30ae46c85325:0x7c260af56468cd8,1,,,," target="_blank" rel="noopener" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Reviews</a>
+<a href="Contact.dc.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Contact</a>
+</nav>
+</sc-if>
+
+<section aria-label="Contact" style="position: relative; min-height: 460px; display: flex; align-items: flex-end; overflow: hidden; background: #3A4250; color: #FFFFFF;">
+<img src="/_blob/9fb62af9ffffbb10ae5bed2b60a254d6" alt="" aria-hidden="true" style="position: absolute; right: -120px; bottom: -160px; width: 760px; height: auto; opacity: 0.06; pointer-events: none;">
+<div style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 160px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+<nav aria-label="Breadcrumb" style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #D5D8DC;"><a href="Main.dc.html" style="color: #D5D8DC; text-decoration: none;">Home</a> <span aria-hidden="true">/</span> <span style="color: #FFFFFF;">Contact</span></nav>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.05;">Let's walk your home together.</h1>
+<p style="margin: 0; max-width: 620px; font-size: 19px; line-height: 1.7; font-weight: 300; color: #E6E8EA;">Every Quest project starts with a conversation and a walkthrough.</p>
+</div>
+</section>
+
+<section style="background: #3A4250; color: #FFFFFF; padding: 24px 32px 128px;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start;">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<img src="/_blob/f44130af43d42be6569b74ced48dcb5d" alt="Jim Williams, owner of Quest Construction" style="display: block; width: 200px; max-width: 100%; height: auto; box-shadow: 0 16px 40px rgba(0,0,0,.45);">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500;">Jim Williams</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #C3C9F2;">Owner · Quest Construction</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; font-weight: 300; color: #E6E8EA;">I'll come out, walk your home with you, learn your goals and see your vision. Then we'll talk about what's possible and what it would take to build it.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 18px; border-top: 1px solid #3A3F45; padding-top: 26px;">
+<a href="tel:7205392079" style="text-decoration: none; color: #FFFFFF;">720-539-2079</a>
+<a href="mailto:quest2build@gmail.com" style="text-decoration: none; color: #FFFFFF;">quest2build@gmail.com</a>
+<span style="color: #D5D8DC; font-weight: 300;">Lafayette, Colorado</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; font-weight: 300; color: #D5D8DC;">Kitchens, primary suites, whole-home renovations and additions within about 30 minutes of Lafayette, from Boulder and Longmont to Arvada and Thornton.</p>
+</div>
+<form style="flex: 999 1 520px; min-width: 0; position: relative; background: #FFFFFF; color: #1F2328; padding: 48px; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 12px 24px rgba(0,0,0,.3), 0 36px 72px rgba(0,0,0,.45); transform: translateY(-8px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+<h2 style="grid-column: 1 / -1; margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 3vw, 40px);">Request a consultation</h2>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #3A3F45;">Name<input type="text" name="name" style="font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; background: transparent; color: #1F2328; border: none; border-bottom: 1px solid #6B7077; padding: 10px 0; min-height: 44px; box-sizing: border-box;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #3A3F45;">Email<input type="email" name="email" style="font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; background: transparent; color: #1F2328; border: none; border-bottom: 1px solid #6B7077; padding: 10px 0; min-height: 44px; box-sizing: border-box;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #3A3F45;">Phone<input type="tel" name="phone" style="font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; background: transparent; color: #1F2328; border: none; border-bottom: 1px solid #6B7077; padding: 10px 0; min-height: 44px; box-sizing: border-box;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #3A3F45;">Project town<input type="text" name="town" style="font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; background: transparent; color: #1F2328; border: none; border-bottom: 1px solid #6B7077; padding: 10px 0; min-height: 44px; box-sizing: border-box;"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #3A3F45;">Tell us about your project<textarea name="message" rows="4" style="font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; background: transparent; color: #1F2328; border: none; border-bottom: 1px solid #6B7077; padding: 10px 0; min-height: 44px; box-sizing: border-box; resize: vertical;"></textarea></label>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 16px;"><button type="button" onClick="{{sendForm}}" style="font: inherit; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; background: #5B6B85; color: #FFFFFF; border: none; padding: 16px 28px; min-height: 48px; cursor: pointer;">Request a Consultation</button><sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; color: #3A3F45;">Thanks! This is a preview, so the form doesn’t send yet. Please call 720-539-2079 or email quest2build@gmail.com.</p></sc-if></div>
+</form>
+</div>
+</section>
+
+<section style="position: relative; background: #FFFFFF; padding: 104px 32px 136px;">
+<svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="position: absolute; left: 0; top: -63px; width: 100%; height: 64px; display: block; pointer-events: none;"><path d="M0,30 C480,0 960,90 1440,50 L1440,80 L0,80 Z" fill="#FFFFFF"></path></svg>
+<div style="max-width: 880px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px;">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: {{accent}};">In our clients' words</p>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 38px); line-height: 1.4;">“If you want to get the most bang for your buck in the luxury remodel market, Jim is your contractor.”</blockquote>
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A5F66;">Google review</p>
+<a href="https://www.google.com/search?q=Quest+Construction+Ltd#lrd=0x41ad30ae46c85325:0x7c260af56468cd8,1,,,," target="_blank" rel="noopener" style="text-decoration: none; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding: 12px 0 4px; display: inline-block; min-height: 44px; box-sizing: border-box;">Read all reviews ↗</a>
+<p style="margin: 12px 0 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #3A3F45;">Licensed &amp; insured · ICC G13 Residential Contractor · Building for 40 years</p>
+</div>
+</section>
+
+<footer style="position: relative; background: #17191C; color: #B8BCC2; padding: 40px 32px;">
+<svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="position: absolute; left: 0; top: -39px; width: 100%; height: 40px; display: block; pointer-events: none;"><path d="M0,50 C480,90 960,0 1440,30 L1440,80 L0,80 Z" fill="#17191C"></path></svg>
+<a class="hw-ftr" href="RealEstate.dc.html" style="max-width: 1240px; margin: 0 auto 22px; padding-bottom: 22px; border-bottom: 1px solid #2C3036; display: flex; align-items: center; gap: 14px; color: #D5D8DC; text-decoration: none; font-size: 14px; letter-spacing: 0.04em;"><img src="img/bhhs-seal.png" alt="" style="width: 34px; height: 34px; flex: 0 0 auto; opacity: 0.85;"><span>Buying or selling? Meet our real estate partner, Heather Williams, REALTOR® →</span></a>
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.06em;">
+<a href="Main.dc.html" style="color: #B8BCC2; text-decoration: none;">← Home</a>
+<span>© Quest Construction Ltd. · Licensed &amp; insured</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2E3A8C","options":["#2E3A8C","#4A5A46","#2F3E52","#1F2328"]},"sideBand":{"editor":"boolean","default":false},"showHidden":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      sent: !!(this.state && this.state.sent), sendForm: () => this.setState({ sent: true }),
+      accent: this.props.accent ?? '#2E3A8C',
+      sideBand: this.props.sideBand ?? false, showHidden: this.props.showHidden ?? false, sideOpen: !!(this.state && this.state.sideOpen), sideOpenStr: (this.state && this.state.sideOpen) ? 'true' : 'false', toggleSide: () => this.setState({ sideOpen: !(this.state && this.state.sideOpen) }), closeNav: () => this.setState({ sideOpen: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
