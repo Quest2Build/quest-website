@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest Construction — The Blue Arch</title>
+<meta name="description" content="A finished lower level with a blue-tiled arched bar niche, built-in desk and a full bath.">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF;color:#1F2328;font-family:'Jost',system-ui,sans-serif;}
+a{color:#1F2328;}a:hover{color:#5A5F66;}
+.imglink img{transition:transform .8s ease;}
+.imglink:hover img{transform:scale(1.03);}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 28px;}
+@media (max-width: 960px){.vgrid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width: 600px){.vgrid{grid-template-columns:1fr;}}
+.vtile{position:relative;display:block;overflow:hidden;border-radius:18px;text-decoration:none;}
+.vtile img{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover;transition:transform 1s cubic-bezier(.2,.6,.2,1);}
+.vtile:hover img{transform:scale(1.04);}
+.vtile .vhov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px;background:linear-gradient(180deg,rgba(20,22,25,0) 55%,rgba(20,22,25,.55) 100%);color:#FFFFFF;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:0;transition:opacity .5s ease;}
+.vtile:hover .vhov,.vtile:focus-visible .vhov{opacity:1;}
+.ph{background:#E6E1D8;border:1px dashed #A8A194;display:flex;align-items:center;justify-content:center;text-align:center;color:#5A5F66;font-size:14px;letter-spacing:.06em;padding:20px;box-sizing:border-box;}
+.pill{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#F5F3EF;color:#3A3F45;}
+.pill.b{background:#1F2328;color:#FFFFFF;}
+.zoomable{cursor:zoom-in;display:block;width:100%;padding:0;border:none;background:none;overflow:hidden;border-radius:18px;}
+.zoomable img{display:block;width:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.6,.2,1);}
+.zoomable:hover img{transform:scale(1.03);}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media (max-width: 900px){.dgrid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width: 560px){.dgrid{grid-template-columns:1fr;}}
+.ba{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:3 / 2;background:#E6E1D8;user-select:none;}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ba .bl{position:absolute;inset:0;}
+.ba .hd{position:absolute;top:0;bottom:0;width:2px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none;}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#FFFFFF;transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.35);}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;}
+.batog button{font:inherit;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid #1F2328;background:transparent;color:#1F2328;}
+.lbbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#FFFFFF;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:22px;display:inline-flex;align-items:center;justify-content:center;}
+@media (prefers-reduced-motion: reduce){.imglink img,.vtile img,.zoomable img{transition:none;}}
+@media (max-width: 900px){.hw-hdr{display:none !important;}}
+.seq{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:1290 / 1400;background:#E6E1D8;}
+.seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 2.2s ease-in-out;}
+.seqsteps{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;}
+.seqsteps button{flex:1 1 0;min-width:0;font:inherit;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:12px 4px 10px;min-height:44px;cursor:pointer;background:none;border:none;border-top:2px solid #D9D5CE;color:#8A8F96;transition:color .6s ease,border-color .6s ease;}
+.seqsteps button[aria-pressed="true"]{color:#1F2328;border-top-color:#1F2328;}
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 40px;}
+.pairs .wide{grid-column:1 / -1;}
+.pairs .ctr{grid-column:1 / -1;justify-self:center;width:calc(50% - 20px);}
+@media (max-width: 860px){.pairs .ctr{width:100%;}}
+@media (max-width: 860px){.pairs{grid-template-columns:1fr;}.seqwrap{grid-template-columns:minmax(0,1fr) !important;padding:28px 20px !important;gap:32px !important;}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pair img{display:block;width:100%;object-fit:cover;border-radius:14px;}
+.pair .lab{margin-top:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#5A5F66;}
+@media (prefers-reduced-motion: reduce){.seq img{transition:none;}}
+.ba{position:relative;overflow:hidden;border-radius:18px;background:#E6E1D8;user-select:none;}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ba .bl{position:absolute;inset:0;}
+.ba .hd{position:absolute;top:0;bottom:0;width:2px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none;}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:#FFFFFF;transform:translate(-50%,-50%);box-shadow:0 1px 6px rgba(0,0,0,.35);}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;}
+.ba .tag{position:absolute;top:16px;background:rgba(20,22,25,.7);color:#FFFFFF;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:8px 13px;pointer-events:none;}
+.batog button{font:inherit;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid #1F2328;background:transparent;color:#1F2328;}
+</style>
+<style>template{display:none}</style>
+</head>
+<body>
+<div id="dc-root">
+
+<div style="position: relative; min-width: 0;">
+
+
+
+<header style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; box-shadow: 0 1px 0 rgba(31,35,40,.08);">
+<div style="padding: 18px 32px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<a style="text-decoration: none; display: flex; align-items: center; gap: 14px;" aria-label="Quest Construction home" href="./">
+<img style="height: 46px; width: auto;" alt="" src="img/logo.png">
+<span style="display: flex; flex-direction: column; line-height: 1;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; letter-spacing: 0.18em;">QUEST</span>
+<span style="font-size: 10px; letter-spacing: 0.32em; margin-top: 4px;">CONSTRUCTION LTD.</span>
+</span>
+</a>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="position: relative; display: inline-flex;"><a style="text-decoration: none; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid currentColor; padding: 12px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;" href="contact.html">Schedule a Consultation</a><a style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; text-align: center; text-decoration: none; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: inherit; opacity: 0.75; white-space: nowrap; padding: 2px 0;" href="buying-or-selling.html" class="hw-hdr">Buying or selling?</a></div>
+<button aria-expanded="false" style="background: none; border: none; cursor: pointer; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: #1F2328;" aria-label="Menu" type="button"><svg aria-hidden="true" stroke-width="1.6" stroke="currentColor" fill="none" viewBox="0 0 26 18" height="18" width="26"><line y2="1" x2="26" y1="1" x1="0" /><line y2="9" x2="26" y1="9" x1="0" /><line y2="17" x2="26" y1="17" x1="0" /></svg></button>
+</div>
+</div>
+</header>
+
+<div style="padding: 20px 32px 0;"><div style="max-width: 1240px; margin: 0 auto;"><a style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 10px 20px; border: 1px solid #1F2328; border-radius: 999px; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #1F2328;" href="basements.html"><span aria-hidden="true">←</span> Back to Basements</a></div></div>
+
+
+<section style="padding: 64px 32px 40px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<nav style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #5A5F66; margin-bottom: 36px;" aria-label="Breadcrumb"><a style="color: #5A5F66; text-decoration: none;" href="./">Home</a> <span aria-hidden="true">/</span> <a style="color: #5A5F66; text-decoration: none;" href="projects.html">Projects</a> <span aria-hidden="true">/</span> <a style="color: #5A5F66; text-decoration: none;" href="basements.html">Basements</a> <span aria-hidden="true">/</span> <span style="color: #1F2328;">The Blue Arch</span></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+<div style="max-width: 680px;">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: #2E3A8C;">Partner-designed · Basements</p>
+<h1 style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 5vw, 68px); line-height: 1.05;">The Blue Arch</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.75; font-weight: 300; color: #3A3F45;">A finished lower level with a blue-tiled arched bar niche, built-in desk and a full bath.</p>
+</div><dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-size: 14px;">
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Location</dt><dd style="margin: 0;">Erie, CO</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Design</dt><dd style="margin: 0;">Designed with a partner designer</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Scope</dt><dd style="margin: 0;">Basements</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Completed</dt><dd style="margin: 0;">2026</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Built by</dt><dd style="margin: 0;">Quest Construction</dd>
+</dl>
+</div>
+</div>
+</section>
+<section style="padding: 16px 32px 24px;"><div style="max-width: 1240px; margin: 0 auto;"><button aria-label="Enlarge main photo" class="zoomable" type="button"><img style="aspect-ratio: 16 / 9;" alt="Arched bar niche with blue tile and a wine fridge" src="img/81832295cf.jpg"></button>
+<p style="margin: 14px 0 0; text-align: center; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #5A5F66;">Click any photo to enlarge</p></div></section>
+
+<section style="padding: 72px 32px 24px;"><div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 32px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">The details</h2>
+<div class="dgrid">
+<button aria-label="Enlarge The shower" class="zoomable" type="button"><img style="aspect-ratio: 1 / 1;" alt="The Blue Arch · The shower" src="img/4e943ff5f8.jpg"></button>
+<button aria-label="Enlarge Vanity" class="zoomable" type="button"><img style="aspect-ratio: 1 / 1;" alt="The Blue Arch · Vanity" src="img/b8f2dc00d0.jpg"></button>
+<button aria-label="Enlarge Bar details" class="zoomable" type="button"><img style="aspect-ratio: 1 / 1;" alt="The Blue Arch · Bar details" src="img/d73a2aaf98.jpg"></button>
+<button aria-label="Enlarge Built-in desk" class="zoomable" type="button"><img style="aspect-ratio: 1 / 1;" alt="The Blue Arch · Built-in desk" src="img/5c142cb268.jpg"></button>
+<button aria-label="Enlarge Hardware" class="zoomable" type="button"><img style="aspect-ratio: 1 / 1;" alt="The Blue Arch · Hardware" src="img/d66b14c539.jpg"></button>
+<button aria-label="Enlarge Bath vanity" class="zoomable" type="button"><img style="aspect-ratio: 1 / 1;" alt="The Blue Arch · Bath vanity" src="img/bab41e93ff.jpg"></button>
+
+</div></div></section>
+
+<section style="padding: 96px 32px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: center;" class="seqwrap">
+<div>
+<p style="margin: 0 0 14px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5A5F66;">Same wall, five visits</p>
+<h2 style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.1;">The arch, from studs to blue tile</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; font-weight: 300; color: #3A3F45;">Every photo is lined up to the same spot on the wall, so you can watch the niche take shape. Tap a stage to stop on it.</p>
+</div>
+<div>
+<div class="seq"><img style="opacity: 1;" alt="The arch niche · Framing the niche" src="img/ba-arch-1495.jpg"><img style="opacity: 0;" alt="The arch niche · Drywall and the rough opening" src="img/ba-arch-2188.jpg"><img style="opacity: 0;" alt="The arch niche · Arch, cabinets and quartz top" src="img/ba-arch-2333.jpg"><img style="opacity: 0;" alt="The arch niche · Blue tile going up" src="img/ba-arch-2353.jpg"><img style="opacity: 0;" alt="The arch niche · Finished" src="img/ba-arch-5624.jpg"></div>
+<div aria-label="Build stages" role="group" class="seqsteps"><button aria-pressed="true" type="button">Framing</button><button aria-pressed="false" type="button">Drywall</button><button aria-pressed="false" type="button">Cabinets</button><button aria-pressed="false" type="button">Tile</button><button aria-pressed="false" type="button">Finished</button></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 32px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">Before &amp; after</h2>
+<p style="margin: 0 0 40px; font-size: 17px; font-weight: 300; color: #3A3F45;">Drag across each photo, or tap Before and After.</p>
+<div style="display: flex; flex-direction: column; gap: 88px;">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="aspect-ratio: 4 / 3;" class="ba">
+<img alt="Home of the Broncos pool table, after" src="img/bs-pool-after.jpg">
+<div style="clip-path: inset(0 50% 0 0);" class="bl"><img alt="Home of the Broncos pool table, before" src="img/bs-pool-before.jpg"></div>
+<div style="left: 50%;" class="hd"></div>
+<span style="left: 16px;" class="tag">Before</span><span style="right: 16px;" class="tag">After</span>
+<input value="50" aria-label="Home of the Broncos pool table: before and after slider" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">Home of the Broncos pool table</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="aspect-ratio: 3 / 2;" class="ba">
+<img alt="The main room, arch on the left, after" src="img/bs-room-after.jpg">
+<div style="clip-path: inset(0 50% 0 0);" class="bl"><img alt="The main room, arch on the left, before" src="img/bs-room-before.jpg"></div>
+<div style="left: 50%;" class="hd"></div>
+<span style="left: 16px;" class="tag">Before</span><span style="right: 16px;" class="tag">After</span>
+<input value="50" aria-label="The main room, arch on the left: before and after slider" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">The main room, arch on the left</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="aspect-ratio: 4 / 3;" class="ba">
+<img alt="The bathroom, from plumbing stubs, after" src="img/bs-bath-after.jpg">
+<div style="clip-path: inset(0 50% 0 0);" class="bl"><img alt="The bathroom, from plumbing stubs, before" src="img/bs-bath-before.jpg"></div>
+<div style="left: 50%;" class="hd"></div>
+<span style="left: 16px;" class="tag">Before</span><span style="right: 16px;" class="tag">After</span>
+<input value="50" aria-label="The bathroom, from plumbing stubs: before and after slider" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">The bathroom, from plumbing stubs</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="aspect-ratio: 4 / 3;" class="ba">
+<img alt="The walk-in shower, after" src="img/bs-shower-after.jpg">
+<div style="clip-path: inset(0 50% 0 0);" class="bl"><img alt="The walk-in shower, before" src="img/bs-shower-before.jpg"></div>
+<div style="left: 50%;" class="hd"></div>
+<span style="left: 16px;" class="tag">Before</span><span style="right: 16px;" class="tag">After</span>
+<input value="50" aria-label="The walk-in shower: before and after slider" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">The walk-in shower</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+
+<section style="padding: 96px 32px 150px;"><div style="max-width: 1240px; margin: 0 auto;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px;">More basements</h2>
+<a style="text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 4px;" href="basements.html">← All basements</a>
+</div>
+<div class="dgrid"><a aria-label="From the Foundation Up" style="cursor: pointer;" class="zoomable" href="foundation-up.html"><img style="aspect-ratio: 4 / 3;" alt="Finished basement hallway with new carpet" src="img/05dc013730.jpg"></a><a aria-label="Cristallo Mountainscape" style="cursor: pointer;" class="zoomable" href="cristallo-bar.html"><img style="aspect-ratio: 4 / 3;" alt="Wet bar with lit floating shelves" src="img/e186d8e3ba.jpg"></a></div>
+</div></section>
+
+
+
+<section style="position: relative; background: #1F2328; color: #FFFFFF; padding: 96px 32px; text-align: center;" id="consult">
+<svg style="position: absolute; left: 0; top: -63px; width: 100%; height: 64px; display: block; pointer-events: none;" preserveAspectRatio="none" viewBox="0 0 1440 80" aria-hidden="true"><path fill="#1F2328" d="M0,30 C480,0 960,90 1440,50 L1440,80 L0,80 Z" /></svg>
+<div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 46px);">Let's walk your home together.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; font-weight: 300; color: #D5D8DC;">Start with a consultation, and I'll show you what's possible.</p>
+<a style="text-decoration: none; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; background: #FFFFFF; color: #1F2328; padding: 16px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center;" href="contact.html">Schedule a Consultation</a>
+</div>
+</section>
+
+<footer style="position: relative; background: #17191C; color: #B8BCC2; padding: 40px 32px;">
+<svg style="position: absolute; left: 0; top: -39px; width: 100%; height: 40px; display: block; pointer-events: none;" preserveAspectRatio="none" viewBox="0 0 1440 80" aria-hidden="true"><path fill="#17191C" d="M0,30 C480,0 960,90 1440,50 L1440,80 L0,80 Z" /></svg>
+<a style="max-width: 1240px; margin: 0 auto 22px; padding-bottom: 22px; border-bottom: 1px solid #2C3036; display: flex; align-items: center; gap: 14px; color: #D5D8DC; text-decoration: none; font-size: 14px; letter-spacing: 0.04em;" href="buying-or-selling.html" class="hw-ftr"><img style="width: 34px; height: 34px; flex: 0 0 auto; opacity: 0.85;" alt="" src="img/bhhs-seal.png"><span>Buying or selling? Meet our real estate partner, Heather Williams, REALTOR® →</span></a>
+<div style="max-width: 1240px; margin: 0 auto 26px; padding-bottom: 26px; border-bottom: 1px solid #2C3036; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 40px;" class="q-info"><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A9099;">Contact</p><p style="margin: 0; font-size: 14px; line-height: 1.8; font-weight: 300; color: #D5D8DC;"><a style="color: #D5D8DC; text-decoration: none;" href="tel:7205392079">720-539-2079</a><br><a style="color: #D5D8DC; text-decoration: none;" href="mailto:quest2build@gmail.com">quest2build@gmail.com</a><br>880 Sparta Drive<br>Lafayette, CO 80026</p></div><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A9099;">Hours</p><p style="margin: 0; font-size: 14px; line-height: 1.8; font-weight: 300; color: #D5D8DC;">Monday–Saturday<br>7:00am – 5:00pm<br>Sunday closed</p></div><div style="min-width: 0;"><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A9099;">Areas we serve</p><p style="margin: 0; font-size: 14px; line-height: 1.8; font-weight: 300; color: #D5D8DC;"><span style="color: #FFFFFF;">Lafayette · Louisville · Superior · Erie · Boulder · Broomfield · Gunbarrel</span><br>Niwot · Westminster · Thornton · Northglenn · Frederick · Firestone · Dacono · Longmont · Arvada</p></div></div>
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.06em;">
+<a style="color: #B8BCC2; text-decoration: none;" href="basements.html">← All basements</a>
+<span>© Quest Construction Ltd. · Licensed &amp; insured · ICC G13 Residential Contractor</span>
+</div>
+</footer>
+
+</div>
+</div>
+<template id="dc-tpl">
+
+<div style="position: relative; min-width: 0;">
+
+<sc-if value="{{sideBand}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: fixed; top: 0; bottom: 0; left: 0; width: 6px; background: {{accent}}; z-index: 60;"></div>
+</sc-if>
+
+<header style="position: sticky; top: 0; z-index: 50; background: #FFFFFF; box-shadow: 0 1px 0 rgba(31,35,40,.08);">
+<div style="padding: 18px 32px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<a href="./" aria-label="Quest Construction home" style="text-decoration: none; display: flex; align-items: center; gap: 14px;">
+<img src="img/logo.png" alt="" style="height: 46px; width: auto;">
+<span style="display: flex; flex-direction: column; line-height: 1;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; letter-spacing: 0.18em;">QUEST</span>
+<span style="font-size: 10px; letter-spacing: 0.32em; margin-top: 4px;">CONSTRUCTION LTD.</span>
+</span>
+</a>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="position: relative; display: inline-flex;"><a href="contact.html" style="text-decoration: none; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid currentColor; padding: 12px 18px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Schedule a Consultation</a><a class="hw-hdr" href="buying-or-selling.html" style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; text-align: center; text-decoration: none; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: inherit; opacity: 0.75; white-space: nowrap; padding: 2px 0;">Buying or selling?</a></div>
+<button type="button" onClick="{{toggleSide}}" aria-label="Menu" aria-expanded="{{sideOpenStr}}" style="background: none; border: none; cursor: pointer; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: #1F2328;"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="0" y1="1" x2="26" y2="1"></line><line x1="0" y1="9" x2="26" y2="9"></line><line x1="0" y1="17" x2="26" y2="17"></line></svg></button>
+</div>
+</div>
+</header>
+<sc-if value="{{sideOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main menu" style="position: fixed; top: 98px; right: 24px; z-index: 55; background: #FFFFFF; box-shadow: 0 18px 50px rgba(31,35,40,.16); padding: 24px 36px 28px; display: flex; flex-direction: column; gap: 0; min-width: 280px; max-height: calc(100vh - 124px); overflow-y: auto; box-sizing: border-box;">
+<a href="./" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Home</a>
+<a href="about.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">About</a>
+<a href="design-partners.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Design Partners</a>
+<a href="your-vision.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Your Vision – Our Build</a>
+<a href="your-vision-kitchens.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Kitchens</a>
+<a href="your-vision-baths.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Baths</a>
+<a href="projects.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Projects</a>
+<a href="kitchens.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Kitchens</a>
+<a href="baths.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Baths</a>
+<a href="whole-home.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Whole Home</a>
+<a href="basements.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Basements</a>
+<sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><a href="additions.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Additions <span style="font-size: 10px; letter-spacing: 0.16em; color: #A0662B;">· hidden</span></a></sc-if>
+<sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><a href="adus.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">ADUs <span style="font-size: 10px; letter-spacing: 0.16em; color: #A0662B;">· hidden</span></a></sc-if>
+<sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><a href="decks.html" onClick="{{closeNav}}" style="text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A5F66; padding: 5px 0 5px 18px; border-left: 1px solid #E2DDD4;">Decks <span style="font-size: 10px; letter-spacing: 0.16em; color: #A0662B;">· hidden</span></a></sc-if>
+<a href="now-building.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Now Building</a>
+<a href="buying-or-selling.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Buying or Selling?</a>
+<a href="https://www.google.com/search?q=Quest+Construction+Ltd#lrd=0x41ad30ae46c85325:0x7c260af56468cd8,1,,,," target="_blank" rel="noopener" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Reviews</a>
+<a href="contact.html" onClick="{{closeNav}}" style="text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 22px; padding: 7px 0 3px;">Contact</a>
+</nav>
+</sc-if>
+<div style="padding: 20px 32px 0;"><div style="max-width: 1240px; margin: 0 auto;"><a href="basements.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 10px 20px; border: 1px solid #1F2328; border-radius: 999px; text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #1F2328;"><span aria-hidden="true">←</span> Back to Basements</a></div></div>
+
+
+<section style="padding: 64px 32px 40px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<nav aria-label="Breadcrumb" style="font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #5A5F66; margin-bottom: 36px;"><a href="./" style="color: #5A5F66; text-decoration: none;">Home</a> <span aria-hidden="true">/</span> <a href="projects.html" style="color: #5A5F66; text-decoration: none;">Projects</a> <span aria-hidden="true">/</span> <a href="basements.html" style="color: #5A5F66; text-decoration: none;">Basements</a> <span aria-hidden="true">/</span> <span style="color: #1F2328;">The Blue Arch</span></nav>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+<div style="max-width: 680px;">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: {{accent}};">Partner-designed · Basements</p>
+<h1 style="margin: 0 0 14px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 5vw, 68px); line-height: 1.05;">The Blue Arch</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.75; font-weight: 300; color: #3A3F45;">A finished lower level with a blue-tiled arched bar niche, built-in desk and a full bath.</p>
+</div><dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-size: 14px;">
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Location</dt><dd style="margin: 0;">Erie, CO</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Design</dt><dd style="margin: 0;">Designed with a partner designer</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Scope</dt><dd style="margin: 0;">Basements</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Completed</dt><dd style="margin: 0;">2026</dd>
+<dt style="color: #5A5F66; letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px;">Built by</dt><dd style="margin: 0;">Quest Construction</dd>
+</dl>
+</div>
+</div>
+</section>
+<section style="padding: 16px 32px 24px;"><div style="max-width: 1240px; margin: 0 auto;"><button type="button" class="zoomable" onClick="{{open0}}" aria-label="Enlarge main photo"><img src="img/81832295cf.jpg" alt="Arched bar niche with blue tile and a wine fridge" style="aspect-ratio: 16 / 9;"></button>
+<p style="margin: 14px 0 0; text-align: center; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #5A5F66;">Click any photo to enlarge</p></div></section>
+
+<section style="padding: 72px 32px 24px;"><div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 32px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">The details</h2>
+<div class="dgrid">
+<button type="button" class="zoomable" onClick="{{open1}}" aria-label="Enlarge The shower"><img src="img/4e943ff5f8.jpg" alt="The Blue Arch · The shower" style="aspect-ratio: 1 / 1;"></button>
+<button type="button" class="zoomable" onClick="{{open2}}" aria-label="Enlarge Vanity"><img src="img/b8f2dc00d0.jpg" alt="The Blue Arch · Vanity" style="aspect-ratio: 1 / 1;"></button>
+<button type="button" class="zoomable" onClick="{{open3}}" aria-label="Enlarge Bar details"><img src="img/d73a2aaf98.jpg" alt="The Blue Arch · Bar details" style="aspect-ratio: 1 / 1;"></button>
+<button type="button" class="zoomable" onClick="{{open4}}" aria-label="Enlarge Built-in desk"><img src="img/5c142cb268.jpg" alt="The Blue Arch · Built-in desk" style="aspect-ratio: 1 / 1;"></button>
+<button type="button" class="zoomable" onClick="{{open5}}" aria-label="Enlarge Hardware"><img src="img/d66b14c539.jpg" alt="The Blue Arch · Hardware" style="aspect-ratio: 1 / 1;"></button>
+<button type="button" class="zoomable" onClick="{{open6}}" aria-label="Enlarge Bath vanity"><img src="img/bab41e93ff.jpg" alt="The Blue Arch · Bath vanity" style="aspect-ratio: 1 / 1;"></button>
+
+</div></div></section>
+
+<section style="padding: 96px 32px 24px;">
+<div class="seqwrap" style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: center;">
+<div>
+<p style="margin: 0 0 14px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5A5F66;">Same wall, five visits</p>
+<h2 style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.1;">The arch, from studs to blue tile</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; font-weight: 300; color: #3A3F45;">Every photo is lined up to the same spot on the wall, so you can watch the niche take shape. Tap a stage to stop on it.</p>
+</div>
+<div>
+<div class="seq"><img src="img/ba-arch-1495.jpg" alt="The arch niche · Framing the niche" style="opacity: {{seqOp0}};"><img src="img/ba-arch-2188.jpg" alt="The arch niche · Drywall and the rough opening" style="opacity: {{seqOp1}};"><img src="img/ba-arch-2333.jpg" alt="The arch niche · Arch, cabinets and quartz top" style="opacity: {{seqOp2}};"><img src="img/ba-arch-2353.jpg" alt="The arch niche · Blue tile going up" style="opacity: {{seqOp3}};"><img src="img/ba-arch-5624.jpg" alt="The arch niche · Finished" style="opacity: {{seqOp4}};"></div>
+<div class="seqsteps" role="group" aria-label="Build stages"><button type="button" onClick="{{seqGo0}}" aria-pressed="{{seqOn0}}">Framing</button><button type="button" onClick="{{seqGo1}}" aria-pressed="{{seqOn1}}">Drywall</button><button type="button" onClick="{{seqGo2}}" aria-pressed="{{seqOn2}}">Cabinets</button><button type="button" onClick="{{seqGo3}}" aria-pressed="{{seqOn3}}">Tile</button><button type="button" onClick="{{seqGo4}}" aria-pressed="{{seqOn4}}">Finished</button></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 32px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">Before &amp; after</h2>
+<p style="margin: 0 0 40px; font-size: 17px; font-weight: 300; color: #3A3F45;">Drag across each photo, or tap Before and After.</p>
+<div style="display: flex; flex-direction: column; gap: 88px;">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div class="ba" style="aspect-ratio: 4 / 3;">
+<img src="img/bs-pool-after.jpg" alt="Home of the Broncos pool table, after">
+<div class="bl" style="clip-path: inset(0 {{clip0}}% 0 0);"><img src="img/bs-pool-before.jpg" alt="Home of the Broncos pool table, before"></div>
+<div class="hd" style="left: {{pos0}}%;"></div>
+<span class="tag" style="left: 16px;">Before</span><span class="tag" style="right: 16px;">After</span>
+<input type="range" min="0" max="100" value="{{pos0}}" onInput="{{slide0}}" onChange="{{slide0}}" aria-label="Home of the Broncos pool table: before and after slider">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">Home of the Broncos pool table</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore0}}">Before</button><button type="button" onClick="{{showAfter0}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div class="ba" style="aspect-ratio: 3 / 2;">
+<img src="img/bs-room-after.jpg" alt="The main room, arch on the left, after">
+<div class="bl" style="clip-path: inset(0 {{clip1}}% 0 0);"><img src="img/bs-room-before.jpg" alt="The main room, arch on the left, before"></div>
+<div class="hd" style="left: {{pos1}}%;"></div>
+<span class="tag" style="left: 16px;">Before</span><span class="tag" style="right: 16px;">After</span>
+<input type="range" min="0" max="100" value="{{pos1}}" onInput="{{slide1}}" onChange="{{slide1}}" aria-label="The main room, arch on the left: before and after slider">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">The main room, arch on the left</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore1}}">Before</button><button type="button" onClick="{{showAfter1}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div class="ba" style="aspect-ratio: 4 / 3;">
+<img src="img/bs-bath-after.jpg" alt="The bathroom, from plumbing stubs, after">
+<div class="bl" style="clip-path: inset(0 {{clip2}}% 0 0);"><img src="img/bs-bath-before.jpg" alt="The bathroom, from plumbing stubs, before"></div>
+<div class="hd" style="left: {{pos2}}%;"></div>
+<span class="tag" style="left: 16px;">Before</span><span class="tag" style="right: 16px;">After</span>
+<input type="range" min="0" max="100" value="{{pos2}}" onInput="{{slide2}}" onChange="{{slide2}}" aria-label="The bathroom, from plumbing stubs: before and after slider">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">The bathroom, from plumbing stubs</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore2}}">Before</button><button type="button" onClick="{{showAfter2}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div class="ba" style="aspect-ratio: 4 / 3;">
+<img src="img/bs-shower-after.jpg" alt="The walk-in shower, after">
+<div class="bl" style="clip-path: inset(0 {{clip3}}% 0 0);"><img src="img/bs-shower-before.jpg" alt="The walk-in shower, before"></div>
+<div class="hd" style="left: {{pos3}}%;"></div>
+<span class="tag" style="left: 16px;">Before</span><span class="tag" style="right: 16px;">After</span>
+<input type="range" min="0" max="100" value="{{pos3}}" onInput="{{slide3}}" onChange="{{slide3}}" aria-label="The walk-in shower: before and after slider">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px;">The walk-in shower</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore3}}">Before</button><button type="button" onClick="{{showAfter3}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+
+
+<section style="padding: 96px 32px 150px;"><div style="max-width: 1240px; margin: 0 auto;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px;">More basements</h2>
+<a href="basements.html" style="text-decoration: none; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 4px;">← All basements</a>
+</div>
+<div class="dgrid"><a href="foundation-up.html" class="zoomable" style="cursor: pointer;" aria-label="From the Foundation Up"><img src="img/05dc013730.jpg" alt="Finished basement hallway with new carpet" style="aspect-ratio: 4 / 3;"></a><a href="cristallo-bar.html" class="zoomable" style="cursor: pointer;" aria-label="Cristallo Mountainscape"><img src="img/e186d8e3ba.jpg" alt="Wet bar with lit floating shelves" style="aspect-ratio: 4 / 3;"></a></div>
+</div></section>
+
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Photo viewer" style="position: fixed; inset: 0; z-index: 90; background: rgba(15,16,18,.95); display: flex; align-items: center; justify-content: center; padding: 72px 96px; box-sizing: border-box;">
+<button type="button" class="lbbtn" onClick="{{lbClose}}" aria-label="Close photo viewer" style="position: absolute; top: 20px; right: 24px;">×</button>
+<button type="button" class="lbbtn" onClick="{{lbPrev}}" aria-label="Previous photo" style="position: absolute; left: 24px; top: 50%; transform: translateY(-50%);">‹</button>
+<button type="button" class="lbbtn" onClick="{{lbNext}}" aria-label="Next photo" style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%);">›</button>
+<sc-if value="{{lbIs0}}" hint-placeholder-val="{{ false }}"><img src="img/81832295cf.jpg" alt="Arched bar niche with blue tile and a wine fridge" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs1}}" hint-placeholder-val="{{ false }}"><img src="img/4e943ff5f8.jpg" alt="The Blue Arch · The shower" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs2}}" hint-placeholder-val="{{ false }}"><img src="img/b8f2dc00d0.jpg" alt="The Blue Arch · Vanity" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs3}}" hint-placeholder-val="{{ false }}"><img src="img/d73a2aaf98.jpg" alt="The Blue Arch · Bar details" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs4}}" hint-placeholder-val="{{ false }}"><img src="img/5c142cb268.jpg" alt="The Blue Arch · Built-in desk" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs5}}" hint-placeholder-val="{{ false }}"><img src="img/d66b14c539.jpg" alt="The Blue Arch · Hardware" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs6}}" hint-placeholder-val="{{ false }}"><img src="img/bab41e93ff.jpg" alt="The Blue Arch · Bath vanity" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if>
+<p style="position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; color: #D5D8DC; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;">{{lb.caption}}</p>
+</div>
+</sc-if>
+
+<section id="consult" style="position: relative; background: #1F2328; color: #FFFFFF; padding: 96px 32px; text-align: center;">
+<svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="position: absolute; left: 0; top: -63px; width: 100%; height: 64px; display: block; pointer-events: none;"><path d="M0,30 C480,0 960,90 1440,50 L1440,80 L0,80 Z" fill="#1F2328"></path></svg>
+<div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 46px);">Let's walk your home together.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; font-weight: 300; color: #D5D8DC;">Start with a consultation, and I'll show you what's possible.</p>
+<a href="contact.html" style="text-decoration: none; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; background: #FFFFFF; color: #1F2328; padding: 16px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center;">Schedule a Consultation</a>
+</div>
+</section>
+
+<footer style="position: relative; background: #17191C; color: #B8BCC2; padding: 40px 32px;">
+<svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="position: absolute; left: 0; top: -39px; width: 100%; height: 40px; display: block; pointer-events: none;"><path d="M0,30 C480,0 960,90 1440,50 L1440,80 L0,80 Z" fill="#17191C"></path></svg>
+<a class="hw-ftr" href="buying-or-selling.html" style="max-width: 1240px; margin: 0 auto 22px; padding-bottom: 22px; border-bottom: 1px solid #2C3036; display: flex; align-items: center; gap: 14px; color: #D5D8DC; text-decoration: none; font-size: 14px; letter-spacing: 0.04em;"><img src="img/bhhs-seal.png" alt="" style="width: 34px; height: 34px; flex: 0 0 auto; opacity: 0.85;"><span>Buying or selling? Meet our real estate partner, Heather Williams, REALTOR® →</span></a>
+<div class="q-info" style="max-width: 1240px; margin: 0 auto 26px; padding-bottom: 26px; border-bottom: 1px solid #2C3036; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 40px;"><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A9099;">Contact</p><p style="margin: 0; font-size: 14px; line-height: 1.8; font-weight: 300; color: #D5D8DC;"><a href="tel:7205392079" style="color: #D5D8DC; text-decoration: none;">720-539-2079</a><br><a href="mailto:quest2build@gmail.com" style="color: #D5D8DC; text-decoration: none;">quest2build@gmail.com</a><br>880 Sparta Drive<br>Lafayette, CO 80026</p></div><div><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A9099;">Hours</p><p style="margin: 0; font-size: 14px; line-height: 1.8; font-weight: 300; color: #D5D8DC;">Monday–Saturday<br>7:00am – 5:00pm<br>Sunday closed</p></div><div style="min-width: 0;"><p style="margin: 0 0 10px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A9099;">Areas we serve</p><p style="margin: 0; font-size: 14px; line-height: 1.8; font-weight: 300; color: #D5D8DC;"><span style="color: #FFFFFF;">Lafayette · Louisville · Superior · Erie · Boulder · Broomfield · Gunbarrel</span><br>Niwot · Westminster · Thornton · Northglenn · Frederick · Firestone · Dacono · Longmont · Arvada</p></div></div>
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: 0.06em;">
+<a href="basements.html" style="color: #B8BCC2; text-decoration: none;">← All basements</a>
+<span>© Quest Construction Ltd. · Licensed &amp; insured · ICC G13 Residential Contractor</span>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="dc-runtime.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lb: -1, ba: {}, seq: 0, seqAuto: true }; }
+  componentDidMount() { const tick = () => { this._seqT = setTimeout(() => { const st = this.state || {}; if (st.seqAuto !== false) { this.setState({ seq: ((st.seq || 0) + 1) % 5 }); } tick(); }, (this.state && this.state.seq === 4) ? 5200 : 3400); }; tick(); }
+  componentWillUnmount() { clearTimeout(this._seqT); }
+  renderVals() {
+    const accent = this.props.accent ?? '#2E3A8C'; const st = this.state || {}; const base = { accent: accent, sideBand: this.props.sideBand ?? false, showHidden: this.props.showHidden ?? false, sideOpen: !!st.sideOpen, sideOpenStr: st.sideOpen ? 'true' : 'false', toggleSide: () => this.setState({ sideOpen: !st.sideOpen }), closeNav: () => this.setState({ sideOpen: false }) };
+    const labels = ["Main view", "The shower", "Vanity", "Bar details", "Built-in desk", "Hardware", "Bath vanity"]; const n = labels.length; const open = (i) => () => this.setState({ lb: i });
+    const lbi = (st.lb === undefined || st.lb === null) ? -1 : st.lb; const ba = st.ba || {}; const np = 4;
+    const out = { lbOpen: lbi >= 0, lb: { caption: (labels[Math.max(lbi,0)] || '') + ' · ' + (Math.max(lbi, 0) + 1) + ' / ' + n },
+      lbClose: () => this.setState({ lb: -1 }), lbPrev: () => this.setState({ lb: (lbi - 1 + n) % n }), lbNext: () => this.setState({ lb: (lbi + 1) % n }) };
+    for (let k = 0; k < n; k++) { out['open' + k] = open(k); out['lbIs' + k] = lbi === k; }
+    for (let i = 0; i < np; i++) { const pos = (ba[i] === undefined) ? 50 : ba[i]; const set = (v) => this.setState({ ba: Object.assign({}, ba, { [i]: v }) });
+      out['pos' + i] = pos; out['clip' + i] = 100 - pos; out['slide' + i] = (ev) => { const v = Number(ev && ev.target ? ev.target.value : 50); set(isNaN(v) ? 50 : v); };
+      out['showBefore' + i] = () => set(100); out['showAfter' + i] = () => set(0); }
+    const sq = st.seq || 0; for (let j = 0; j < 5; j++) { out['seqOp' + j] = (j <= sq) ? 1 : 0; out['seqOn' + j] = (j === sq) ? 'true' : 'false'; out['seqGo' + j] = ((jj) => () => this.setState({ seq: jj, seqAuto: false }))(j); }
+    return Object.assign(base, out);
+  }
+}
+
+(function(){var r=document.getElementById('dc-root');var t=document.getElementById('dc-tpl');r.innerHTML='';window.__dcMount({document:document,Component:Component,template:t.content,target:r,props:{"accent":"#2E3A8C","sideBand":false,"showHidden":false},live:true});})();
+</script>
+</body>
+</html>
