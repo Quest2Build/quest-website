@@ -27,8 +27,8 @@ const MAIN_TOWNS = 'Lafayette, Louisville, Superior, Erie, Boulder, Broomfield a
 const HIDDEN = new Set(['additions', 'adus', 'decks']);
 // Hand-written titles/descriptions for the main pages. Project pages are built from their Location + Scope.
 const SEO = {
-  index: ['Design-Build Remodeling in Lafayette, Louisville & Boulder, CO | Quest Construction',
-    `Kitchen, bath, basement and whole-home remodeling by Quest Construction, a design-build contractor serving ${MAIN_TOWNS}, Colorado.`],
+  index: ['Design + Build Remodeling in Lafayette, Louisville & Boulder, CO | Quest Construction',
+    `Kitchen, bath, basement and whole-home remodeling by Quest Construction, a design + build remodeler serving ${MAIN_TOWNS}, Colorado.`],
   about: ['About Quest Construction | Remodeling Contractor in Lafayette, CO',
     `Meet Quest Construction, a Lafayette, Colorado remodeling contractor building kitchens, baths and basements across ${MAIN_TOWNS}.`],
   contact: ['Schedule a Remodeling Consultation | Quest Construction, Lafayette, CO',
