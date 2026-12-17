@@ -19,7 +19,7 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   (batch 0 done). Blob uploads (~33, incl. logo 95c7b4655490b4f224a0bd52c25af0a4) not fetched yet.
 
 ## Rules from Jim
-- Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Boulder, Broomfield.
+- Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Erie, Boulder, Broomfield.
 - Footer "Areas we serve" (all of these): Lafayette, Louisville, Superior, Boulder, Broomfield, Erie, Gunbarrel, Niwot,
   Westminster, Thornton, Northglenn, Frederick, Firestone, Dacono, Longmont, Arvada.
 - Footer hours (from old site): Mon–Sat 7:00am–5:00pm, Sunday closed. Phone 720-539-2079, quest2build@gmail.com,
