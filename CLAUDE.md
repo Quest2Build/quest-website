@@ -17,8 +17,8 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   (blobs mapped in `img/blobs.json`; logo = img/logo.png; favicon/apple-touch-icon made from it).
 - Footer on every page has Contact, Hours and Areas we serve (main towns incl. Gunbarrel first). This was added
   directly to the `_src/project/*.dc.html` sources (div.q-info), so re-copying a page from the mockup drops it.
-- Contact form posts to FormSubmit (formsubmit.co/ajax/quest2build@gmail.com). The first real submission sends Jim
-  an activation email he must click once; nothing arrives until then.
+- Contact form posts to Web3Forms (api.web3forms.com/submit, public access key in Contact.dc.html, delivers to
+  quest2build@gmail.com). 20s timeout; on failure it shows phone/email. FormSubmit was dropped (it hung).
 - Still to do before the domain switch: redirects for old Topline URLs, sitemap/robots, business schema + share
   images, town-based page titles, Google Search Console. Launch checklist: project file launch/launch-checklist.md.
 
