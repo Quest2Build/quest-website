@@ -26,6 +26,18 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Still to do before/at the domain switch: redirects for old Topline URLs (need the exact old URLs), Google Search
   Console + submit sitemap after the switch. Launch checklist: project file launch/launch-checklist.md.
 
+## Project status (photos)
+This repo is public, so jobs are listed by project nickname only; client names live in the private project notes.
+- "Open to the Rafters" (Broomfield): finished, waiting on final photos. Keep the "Now building" status until new
+  shots arrive, then add after-shots and swipers. Shot guide: https://claude.ai/artifact/5B2Fvp9cRoSUvwqWZMECMd
+- A second job waiting on after-shots. Shot guide: https://claude.ai/artifact/7nVcRkQNxAuZdRgYd2ZwsW
+- Still to add when photos come: three more jobs (a remodel, its basement, and one more); see the project notes.
+- Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
+
+## Launch checklist (after Jim approves the preview)
+- Topline exit: Jim is emailing Tyler. The phone and email on the site are Jim's own, not Topline's.
+- After the switch: Google Search Console, then cancel Topline.
+
 ## Rules from Jim
 - Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Erie, Boulder, Broomfield, Gunbarrel
   (Jim works a lot in Gunbarrel).
@@ -37,4 +49,12 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Target: switch the domain before Christmas 2026 (week of Dec 21), once Jim approves the preview.
 - No client names/last names on the site; project nicknames + town only.
 - Partner-designed wording; no designer names.
+- Wording: Quest is "design + build" with partner designers (two contracts: client ↔ designer, client ↔ Quest).
+  Never call Quest a design-build firm; use "design-build" only in comparison sentences (e.g. "the ease of a
+  design-build firm, with an independent designer in your corner").
+- No prices or ballpark budget numbers anywhere on the site.
+- Never send emails for Jim; drafts only.
+- Never switch the domain or touch GoDaddy without Jim there. Jim enters all passwords and verification codes himself.
+- Golden is not in the service area.
+- Every change must be undoable (its own commit/PR).
 - Ask before publishing big changes; small photo adds are fine, then tell him what changed.
