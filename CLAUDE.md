@@ -23,11 +23,10 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   project pages built from their Location + Scope), canonical + share (og) tags, business JSON-LD on home/about/contact,
   sitemap.xml and robots.txt. All absolute URLs use SITE (default https://questconstructionltd.com/). Hidden pages
   (additions, adus, decks) get noindex and stay out of the sitemap; remove them from HIDDEN when Jim shows them.
-- Still to do before/at the domain switch: redirects for old Topline URLs (need the exact old URLs), Google Search
-  Console + submit sitemap after the switch. Launch checklist: project file launch/launch-checklist.md.
-
-## Project status (photos)
-This repo is public, so jobs are listed by project nickname only; client names live in the private project notes.
+- Old Topline addresses (all 130 in its sitemap, Dec 28 2026) forward to the new pages: map in `_src/redirects.json`,
+  build.mjs writes a small jump page at each old path (services/, galleries/, blog/, reviews/, team/, showcases/).
+  Blog posts go to the matching category or Home. Still to do at the switch: Google Search Console + submit sitemap.
+  Launch checklist: project file launch/launch-checklist.md.
 - "Open to the Rafters" (Broomfield): finished, waiting on final photos. Keep the "Now building" status until new
   shots arrive, then add after-shots and swipers. Shot guide: https://claude.ai/artifact/5B2Fvp9cRoSUvwqWZMECMd
 - A second job waiting on after-shots. Shot guide: https://claude.ai/artifact/7nVcRkQNxAuZdRgYd2ZwsW
@@ -35,8 +34,17 @@ This repo is public, so jobs are listed by project nickname only; client names l
 - Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
 
 ## Launch checklist (after Jim approves the preview)
-- Topline exit: Jim is emailing Tyler. The phone and email on the site are Jim's own, not Topline's.
-- After the switch: Google Search Console, then cancel Topline.
+- Topline exit (answered Dec 2026): month-to-month, no contract, no exit fee. The phone and email on the site are
+  Jim's own, not Topline's.
+- DNS: the domain stays in Jim's GoDaddy account; nameservers were never changed. Only two records point to Topline:
+  the A record (@) and the CNAME (www). On switch day replace just those two with GitHub Pages (A @ → GitHub Pages
+  IPs, CNAME www → quest2build.github.io) and set the custom domain in the repo. Leave MX and TXT records alone
+  (they run Jim's email and verifications). Never touch GoDaddy without Jim at the keyboard.
+- Before canceling Topline: get the old contact-form submissions exported. Photos and reviews are already Jim's.
+- Google Business Profile: Jim is the primary owner. Two managers are probably Topline's; remove them after the
+  switch, once Topline confirms which. Profile hours and the 16 service towns now match the site footer.
+- After the switch: test the contact form, Google Search Console + submit sitemap.xml, then cancel Topline about a
+  week later.
 
 ## Rules from Jim
 - Main area (feature in headlines/project pages): Lafayette, Louisville, Superior, Erie, Boulder, Broomfield, Gunbarrel
