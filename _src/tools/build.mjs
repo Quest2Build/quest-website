@@ -178,6 +178,32 @@ ${classCode}
   fs.writeFileSync(path.join(OUT, pageName(stem) + '.html'), out);
 }
 fs.copyFileSync(new URL('./dc-runtime.js', import.meta.url), path.join(OUT, 'dc-runtime.js'));
+
+// Forwards from the old Topline site's addresses (from its sitemap, Dec 2026) to the new pages. GitHub Pages can't do
+// server redirects, so each old address gets a tiny page that jumps to the new one (and tells Google where it moved).
+const redirFile = path.join(SRC, '..', 'redirects.json');
+if (fs.existsSync(redirFile)) {
+  const redirects = JSON.parse(fs.readFileSync(redirFile, 'utf8'));
+  for (const [oldPath, target] of Object.entries(redirects)) {
+    const [page, hash] = target.split('#');
+    const parts = oldPath.split('/').filter(Boolean);
+    const up = '../'.repeat(parts.length);
+    const file = (page === 'index' ? '' : page + '.html') + (hash ? '#' + hash : '');
+    const rel = (up || './') + file;
+    const abs = SITE + (page === 'index' ? '' : page + '.html');
+    const dir = path.join(OUT, ...parts);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Quest Construction</title>
+<link rel="canonical" href="${abs}">
+<meta http-equiv="refresh" content="0; url=${rel}">
+<script>location.replace(${JSON.stringify(rel)} + location.search);</script>
+</head><body><p>This page has moved. <a href="${rel}">Continue to Quest Construction</a>.</p></body></html>
+`);
+  }
+  console.log(Object.keys(redirects).length + ' old addresses forwarded');
+}
 const today = new Date().toISOString().slice(0, 10);
 sitemap.sort((a, b) => (a === SITE ? -1 : b === SITE ? 1 : a.localeCompare(b)));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
