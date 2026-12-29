@@ -33,7 +33,7 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Still to add when photos come: three more jobs (a remodel, its basement, and one more); see the project notes.
 - Dec 29 2026: `Partners.dc.html` → design-partner-projects.html lists every partner-designed project by type; the menu
   links to its sections under Design Partners. A new partner-designed project goes there as well as its category page.
-  Menu "Reviews" goes to the Home reviews section. Baths order: Quiet White first, Brass & Handmade Tile last.
+  Menu "Reviews" and "Read all reviews" open the Google reviews (Jim prefers Google over a reviews page of our own). Baths order: Quiet White first, Brass & Handmade Tile last.
   Renamed: open-to-the-rafters.html (was vaulted-great-room), deck-with-landing.html (was two-level-deck).
 - Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
 
