@@ -13,7 +13,7 @@ const NAME = {
   'Vision': 'your-vision', 'VisionKitchens': 'your-vision-kitchens', 'VisionBaths': 'your-vision-baths',
   'RealEstate': 'buying-or-selling', 'Contact': 'contact', 'Project': 'walnut-white-quartz', 'VisionProject': 'room-with-a-view',
   'CatKitchens': 'kitchens', 'CatBaths': 'baths', 'CatWhole': 'whole-home', 'CatBasements': 'basements',
-  'CatAdditions': 'additions', 'CatADUs': 'adus', 'CatDecks': 'decks',
+  'Partners': 'design-partner-projects', 'CatAdditions': 'additions', 'CatADUs': 'adus', 'CatDecks': 'decks',
 };
 const pageName = (stem) => NAME[stem] || stem.replace(/^P-/, '');
 
@@ -35,6 +35,8 @@ const SEO = {
     `Call or text 720-539-2079 or send a message to plan your remodel. Serving ${MAIN_TOWNS}, Colorado.`],
   'design-partners': ['Design Partners | Quest Construction, Lafayette, CO',
     'Quest Construction builds with partner designers and with homeowners who bring their own design, across Boulder County and the north Denver suburbs.'],
+  'design-partner-projects': ['Partner-Designed Remodels in Boulder County, CO | Quest Construction',
+    'Kitchens, baths, basements and whole-home remodels designed with an independent partner designer and built by Quest Construction.'],
   projects: ['Remodeling Projects in Boulder County, CO | Quest Construction',
     `Finished kitchens, baths, basements and whole-home remodels by Quest Construction in ${MAIN_TOWNS}, Colorado.`],
   'now-building': ['Now Building: Current Remodels | Quest Construction',
