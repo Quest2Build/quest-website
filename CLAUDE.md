@@ -13,7 +13,7 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   with read_asset and listed in `img/blobs.json` ({id: filename}).
 
 ## Status (Dec 17 2026)
-- All 49 pages built and published to the preview (repo root). All photos + 33 blob uploads are in `img/`
+- All 50 pages built and published to the preview (repo root). All photos + 33 blob uploads are in `img/`
   (blobs mapped in `img/blobs.json`; logo = img/logo.png; favicon/apple-touch-icon made from it).
 - Footer on every page has Contact, Hours and Areas we serve (main towns incl. Gunbarrel first). This was added
   directly to the `_src/project/*.dc.html` sources (div.q-info), so re-copying a page from the mockup drops it.
@@ -31,6 +31,10 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   shots arrive, then add after-shots and swipers. Shot guide: https://claude.ai/artifact/5B2Fvp9cRoSUvwqWZMECMd
 - A second job waiting on after-shots. Shot guide: https://claude.ai/artifact/7nVcRkQNxAuZdRgYd2ZwsW
 - Still to add when photos come: three more jobs (a remodel, its basement, and one more); see the project notes.
+- Dec 29 2026: `Partners.dc.html` → design-partner-projects.html lists every partner-designed project by type; the menu
+  links to its sections under Design Partners. A new partner-designed project goes there as well as its category page.
+  Menu "Reviews" goes to the Home reviews section. Baths order: Quiet White first, Brass & Handmade Tile last.
+  Renamed: open-to-the-rafters.html (was vaulted-great-room), deck-with-landing.html (was two-level-deck).
 - Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
 
 ## Launch checklist (after Jim approves the preview)
