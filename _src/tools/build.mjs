@@ -88,6 +88,17 @@ function rewrite(html) {
   return html;
 }
 
+// The town map on the Projects page lists the same projects as the cards on that page, read from the cards themselves.
+function townProjects(src) {
+  const { document } = parseHTML(`<div>${src.replace(/<sc-if[\s\S]*?<\/sc-if>/g, '')}</div>`);
+  return [...document.querySelectorAll('article')].filter((a) => a.querySelector('h2') && a.querySelector('p')).map((a) => {
+    const bits = a.querySelector('p').textContent.split('·').map((t) => t.trim());
+    return { name: a.querySelector('h2').textContent.trim(), href: a.querySelector('a').getAttribute('href'),
+      img: a.querySelector('img').getAttribute('src'), town: bits[bits.length - 1],
+      type: bits[0] + (a.querySelector('.pill') ? ' · Now building' : '') };
+  });
+}
+
 function prerender(templateHTML, classCode, props) {
   const { window, document } = parseHTML(`<!doctype html><html><head></head><body><div id="r"></div><template id="t">${templateHTML}</template></body></html>`);
   const ctx = { window, document, console, Promise, Object, Array, Math, Number, String, JSON, setTimeout: () => 0, clearTimeout: () => {}, queueMicrotask: (f) => Promise.resolve().then(f) };
@@ -113,7 +124,12 @@ for (const f of files) {
   const xdc = (src.match(/<x-dc>([\s\S]*?)<\/x-dc>/) || [, ''])[1].replace(/<helmet>[\s\S]*?<\/helmet>/, '');
   const sm = src.match(/<script type="text\/x-dc" data-dc-script data-props='([^']*)'>([\s\S]*?)<\/script>/);
   const propsDecl = sm ? JSON.parse(sm[1].replace(/&apos;/g, "'")) : {};
-  const classCode = sm ? sm[2] : 'class Component extends DCLogic {}';
+  let classCode = sm ? sm[2] : 'class Component extends DCLogic {}';
+  if (classCode.includes('/*TOWN_PROJECTS*/[]')) {
+    const list = townProjects(xdc);
+    for (const p of list) if (!classCode.includes(`['${p.town}',`)) report.push(`${f}: "${p.name}" is in ${p.town}, which is not in the map's TOWNS list`);
+    classCode = classCode.replace('/*TOWN_PROJECTS*/[]', () => JSON.stringify(list));
+  }
   const props = {};
   for (const [k, v] of Object.entries(propsDecl)) if (!k.startsWith('$')) props[k] = v.default;
   let pre = '';

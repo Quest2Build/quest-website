@@ -43,6 +43,9 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Dec 30 2026: five homeowner-designed jobs added (two-tone-weave, gold-vein, emerald-wall, pebble-glass, cobalt-terracotta).
   Portrait before/after pairs on these use a taller frame (aspect-ratio 4 / 5 on div.ba). A new homeowner-designed project goes
   on its category page, Projects, and VisionKitchens or VisionBaths.
+- Town map on the Projects page ("Where we've built"): one pin per job, bunched around its town in a made-up pattern. Never place a pin
+  at a real address. Site projects are read from the project cards by build.mjs; Jim's all-time job counts go in the last column
+  of TOWNS in Projects.dc.html (null = not given). A project in a new town needs a TOWNS row (the build warns).
 - Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
 
 ## Launch checklist (after Jim approves the preview)
