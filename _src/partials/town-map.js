@@ -8,7 +8,7 @@
 // [name, x %, y %, label side: r right, l left, b below, e below against the left edge; all jobs, upcoming jobs]
 const SHOWN = /*TOWN_PROJECTS*/[];
 const TOWNS = [
-  ['Lafayette', 66.1, 44.3, 'r', 27, 0], ['Louisville', 59.5, 49.5, 'l', 15, 0], ['Superior', 55.7, 57.4, 'l', 6, 3],
+  ['Lafayette', 66.1, 44.3, 'r', 28, 0], ['Louisville', 59.5, 49.5, 'l', 15, 0], ['Superior', 55.7, 57.4, 'l', 6, 3],
   ['Erie', 73.5, 33.0, 'r', 4, 0], ['Boulder', 41.9, 39.2, 'l', 14, 5], ['Broomfield', 69.1, 57.3, 'r', 6, 0],
   ['Gunbarrel', 54.0, 29.2, 'l', 9, 0], ['Westminster', 72.5, 70.0, 'l', 4, 0], ['Thornton', 87.8, 62.4, 'b', 5, 0],
   ['Denver', 81.6, 94.6, 'l', 1, 0], ['Nederland', 6.0, 49.7, 'e', null, 0], ['Niwot', 56.6, 22.6, 'l', null, 0],
