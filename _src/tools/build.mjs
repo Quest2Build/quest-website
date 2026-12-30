@@ -11,7 +11,7 @@ const runtimeSrc = fs.readFileSync(new URL('./dc-runtime.js', import.meta.url), 
 const NAME = {
   'Main': 'index', 'About': 'about', 'Designers': 'design-partners', 'Projects': 'projects', 'Now': 'now-building',
   'Vision': 'your-vision', 'VisionKitchens': 'your-vision-kitchens', 'VisionBaths': 'your-vision-baths',
-  'RealEstate': 'buying-or-selling', 'Contact': 'contact', 'Project': 'walnut-white-quartz', 'VisionProject': 'room-with-a-view',
+  'RealEstate': 'buying-or-selling', 'Reviews': 'reviews', 'Contact': 'contact', 'Project': 'walnut-white-quartz', 'VisionProject': 'room-with-a-view',
   'CatKitchens': 'kitchens', 'CatBaths': 'baths', 'CatWhole': 'whole-home', 'CatBasements': 'basements',
   'Partners': 'design-partner-projects', 'CatAdditions': 'additions', 'CatADUs': 'adus', 'CatDecks': 'decks',
 };
@@ -33,6 +33,8 @@ const SEO = {
     `Meet Quest Construction, a Lafayette, Colorado remodeling contractor building kitchens, baths and basements across ${MAIN_TOWNS}.`],
   contact: ['Schedule a Remodeling Consultation | Quest Construction, Lafayette, CO',
     `Call or text 720-539-2079 or send a message to plan your remodel. Serving ${MAIN_TOWNS}, Colorado.`],
+  reviews: ['Client Reviews | Quest Construction, Lafayette, CO',
+    'Read all 36 Google reviews of Quest Construction, in full: kitchens, baths, basements and whole-home remodels in Boulder County and nearby.'],
   'design-partners': ['Design Partners | Quest Construction, Lafayette, CO',
     'Quest Construction builds with partner designers and with homeowners who bring their own design, across Boulder County and the north Denver suburbs.'],
   'design-partner-projects': ['Partner-Designed Remodels in Boulder County, CO | Quest Construction',
