@@ -40,6 +40,7 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;}
 .batog button{font:inherit;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid #1F2328;background:transparent;color:#1F2328;}
 .lbbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#FFFFFF;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:22px;display:inline-flex;align-items:center;justify-content:center;}
+/*TOWN_MAP_CSS*/
 @media (prefers-reduced-motion: reduce){.imglink img,.vtile img,.zoomable img{transition:none;}}
 @media (max-width: 900px){.hw-hdr{display:none !important;}}
 </style>
@@ -111,6 +112,10 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><article style="display: flex; flex-direction: column; gap: 10px;"><a href="CatAdditions.dc.html" class="vtile"><div class="ph" style="aspect-ratio: 4 / 3; border-radius: 18px;">Additions · photo</div></a><h2 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px;"><a href="CatAdditions.dc.html" style="text-decoration: none;">Additions</a></h2></article></sc-if>
 <sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><article style="display: flex; flex-direction: column; gap: 10px;"><a href="CatADUs.dc.html" class="vtile"><div class="ph" style="aspect-ratio: 4 / 3; border-radius: 18px;">ADUs · photo</div></a><h2 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px;"><a href="CatADUs.dc.html" style="text-decoration: none;">ADUs</a></h2></article></sc-if>
 <sc-if value="{{showHidden}}" hint-placeholder-val="{{ true }}"><article style="display: flex; flex-direction: column; gap: 10px;"><a href="CatDecks.dc.html" class="vtile"><img src="img/d3a0beec90.jpg" alt="New deck framing and stairs" style="aspect-ratio: 4 / 3;"><span class="vhov">View decks</span></a><h2 style="margin: 4px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px;"><a href="CatDecks.dc.html" style="text-decoration: none;">Decks</a></h2></article></sc-if>
+</div></section><section id="map" style="padding: 0 32px 110px;"><div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">{{mapTitle}}</h2>
+<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.75; font-weight: 300; color: #3A3F45;">Each pin is a {{pinWord}}. Pick a town to see the projects there.</p>
+<!--TOWN_MAP-->
 </div></section><section style="padding: 0 32px 24px;"><div style="max-width: 1240px; margin: 0 auto;"><h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">All projects</h2></div></section><section style="padding: 16px 32px 140px;"><div class="vgrid" style="max-width: 1240px; margin: 0 auto;">
 <article style="display: flex; flex-direction: column; gap: 10px;">
 <a href="Project.dc.html" class="vtile" aria-label="View Walnut &amp; White Quartz"><img src="/_blob/417c1c5990495731402da9ea5d825bad" alt="White kitchen with a walnut plank wall and floating shelves" style="aspect-ratio: 4 / 3;"><span class="vhov">View project</span></a>
@@ -326,11 +331,12 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2E3A8C","options":["#2E3A8C","#4A5A46","#2F3E52","#1F2328"]},"sideBand":{"editor":"boolean","default":false},"showHidden":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":6800}}'>
+/*TOWN_MAP_JS*/
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = {}; }
   renderVals() {
     const accent = this.props.accent ?? '#2E3A8C'; const st = this.state || {}; const base = { accent: accent, sideBand: this.props.sideBand ?? false, showHidden: this.props.showHidden ?? false, sideOpen: !!st.sideOpen, sideOpenStr: st.sideOpen ? 'true' : 'false', toggleSide: () => this.setState({ sideOpen: !st.sideOpen }), closeNav: () => this.setState({ sideOpen: false }) };
-    return base;
+    return Object.assign(base, townMap(this));
   }
 }
 </script>

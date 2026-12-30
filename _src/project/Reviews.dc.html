@@ -22,6 +22,7 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 .rv-l{display:inline-block;margin-top:6px;padding:8px 0;font-size:15px;color:#2E3A8C;text-decoration:none;}
 .rv-l:hover{text-decoration:underline;}
 .rv figcaption{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#5A5F66;}
+/*TOWN_MAP_CSS*/
 </style>
 </helmet>
 <div style="position: relative; min-width: 0;">
@@ -82,6 +83,7 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 </div>
 </section>
 
+<section aria-label="Map of our projects" style="padding: 0 32px 56px;"><!--TOWN_MAP_THUMB--></section>
 <section aria-label="Google reviews" style="padding: 16px 32px 136px;">
 <div class="rv-grid">
 <figure class="rv"><div class="rv-s" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>Jim's team completely transformed my condo. From removing the staircase wall to completely transforming the kitchen, bathroom, and laundry room, the quality of his craftsmanship is incredible. He brought my vision to life perfectly.</p><p>He did outstanding work, made the process go smoothly with excellent communication, acquiring the proper permits, scheduling his team, ensuring my neighbors were notified of the construction noise and executing every detail to my liking.</p><p>I am thrilled with how everything turned out and look forward to enjoying this space for years to come.</p></blockquote><figcaption>Alicia B.</figcaption><a class="rv-l" href="P-spa-house.dc.html">See this project →</a></figure>
@@ -142,12 +144,15 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 </div>
 </footer>
 
+<!--TOWN_MAP_FULL-->
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2E3A8C","options":["#2E3A8C","#4A5A46","#2F3E52","#1F2328"]},"sideBand":{"editor":"boolean","default":false},"showHidden":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2700}}'>
+/*TOWN_MAP_JS*/
 class Component extends DCLogic {
   renderVals() {
     return {
+      ...townMapPopup(this),
       accent: this.props.accent ?? '#2E3A8C',
       sideBand: this.props.sideBand ?? false, showHidden: this.props.showHidden ?? false, sideOpen: !!(this.state && this.state.sideOpen), sideOpenStr: (this.state && this.state.sideOpen) ? 'true' : 'false', toggleSide: () => this.setState({ sideOpen: !(this.state && this.state.sideOpen) }), closeNav: () => this.setState({ sideOpen: false })
     };

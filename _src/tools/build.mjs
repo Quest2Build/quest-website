@@ -88,6 +88,38 @@ function rewrite(html) {
   return html;
 }
 
+// The town map on the Projects page lists the same projects as the cards on that page, read from the cards themselves.
+function townProjects(src) {
+  const { document } = parseHTML(`<div>${src.replace(/<sc-if[\s\S]*?<\/sc-if>/g, '')}</div>`);
+  return [...document.querySelectorAll('article')].filter((a) => a.querySelector('h2') && a.querySelector('p')).map((a) => {
+    const bits = a.querySelector('p').textContent.split('·').map((t) => t.trim());
+    return { name: a.querySelector('h2').textContent.trim(), href: a.querySelector('a').getAttribute('href'),
+      img: a.querySelector('img').getAttribute('src'), town: bits[bits.length - 1],
+      type: bits[0] + (a.querySelector('.pill') ? ' · Now building' : '') };
+  });
+}
+
+// The town map is one set of files in _src/partials, dropped into any page that has these markers:
+//   TOWN_MAP_CSS, TOWN_MAP_JS, and TOWN_MAP (the map in the page) or TOWN_MAP_THUMB + TOWN_MAP_FULL (small map that opens full screen).
+const partial = (f) => fs.readFileSync(path.join(SRC, '..', 'partials', f), 'utf8').trim();
+function addTownMap(src) {
+  return src.replace('/*TOWN_MAP_CSS*/', () => partial('town-map.css'))
+    .replace('/*TOWN_MAP_JS*/', () => partial('town-map.js'))
+    .replace('<!--TOWN_MAP_THUMB-->', () => partial('town-map-thumb.html'))
+    .replace('<!--TOWN_MAP_FULL-->', () => partial('town-map-full.html'))
+    .replace('<!--TOWN_MAP-->', () => partial('town-map.html'));
+}
+// The small map picture is drawn from the finished Projects page, so its pins always match.
+function writeTownMapPicture(html) {
+  const svg = parseHTML(`<div>${html}</div>`).document.querySelector('.tm-box svg');
+  const shapes = [...svg.querySelectorAll('path')].map((p) => {
+    const pin = p.getAttribute('class') === 'tm-pin', fill = p.getAttribute('fill');
+    if (fill === 'none') return '';
+    return `<path fill="${pin ? fill : '#E6E1D8'}" stroke="${pin ? p.getAttribute('stroke') : '#FFFFFF'}" stroke-width="${pin ? 1.6 : 2}"${pin ? ` transform="${p.getAttribute('transform')}"` : ''} fill-rule="evenodd" d="${p.getAttribute('d')}"/>`;
+  });
+  fs.writeFileSync(path.join(OUT, 'img/town-map.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="310 215 680 510"><rect x="0" y="0" width="1000" height="959" fill="#F5F3EF"/>${shapes.join('')}</svg>\n`);
+}
+
 function prerender(templateHTML, classCode, props) {
   const { window, document } = parseHTML(`<!doctype html><html><head></head><body><div id="r"></div><template id="t">${templateHTML}</template></body></html>`);
   const ctx = { window, document, console, Promise, Object, Array, Math, Number, String, JSON, setTimeout: () => 0, clearTimeout: () => {}, queueMicrotask: (f) => Promise.resolve().then(f) };
@@ -107,18 +139,24 @@ const files = fs.readdirSync(SRC).filter((f) => f.endsWith('.dc.html'));
 const report = [];
 for (const f of files) {
   const stem = f.replace('.dc.html', '');
-  const src = rewrite(fs.readFileSync(path.join(SRC, f), 'utf8'));
+  const src = rewrite(addTownMap(fs.readFileSync(path.join(SRC, f), 'utf8')));
   const title = (src.match(/<title>([\s\S]*?)<\/title>/) || [, 'Quest Construction'])[1];
   const helmet = (src.match(/<helmet>([\s\S]*?)<\/helmet>/) || [, ''])[1];
   const xdc = (src.match(/<x-dc>([\s\S]*?)<\/x-dc>/) || [, ''])[1].replace(/<helmet>[\s\S]*?<\/helmet>/, '');
   const sm = src.match(/<script type="text\/x-dc" data-dc-script data-props='([^']*)'>([\s\S]*?)<\/script>/);
   const propsDecl = sm ? JSON.parse(sm[1].replace(/&apos;/g, "'")) : {};
-  const classCode = sm ? sm[2] : 'class Component extends DCLogic {}';
+  let classCode = sm ? sm[2] : 'class Component extends DCLogic {}';
+  if (classCode.includes('/*TOWN_PROJECTS*/[]')) {
+    const list = townProjects(rewrite(fs.readFileSync(path.join(SRC, 'Projects.dc.html'), 'utf8')));
+    for (const p of list) if (!classCode.includes(`['${p.town}',`)) report.push(`${f}: "${p.name}" is in ${p.town}, which is not in the map's TOWNS list`);
+    classCode = classCode.replace('/*TOWN_PROJECTS*/[]', () => JSON.stringify(list));
+  }
   const props = {};
   for (const [k, v] of Object.entries(propsDecl)) if (!k.startsWith('$')) props[k] = v.default;
   let pre = '';
   try { pre = prerender(xdc, classCode, props); } catch (e) { report.push(`${f}: prerender failed: ${e.message}`); }
   const name = pageName(stem);
+  if (name === 'projects' && pre) writeTownMapPicture(pre);
   const { document: pdoc } = parseHTML(`<div>${pre}</div>`);
   const firstP = [...pdoc.querySelectorAll('p')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).find((t) => t.length > 60) || '';
   // Project pages: read "Location" and "Scope" from the details list.
