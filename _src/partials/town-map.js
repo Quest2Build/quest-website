@@ -8,9 +8,9 @@
 // [name, x %, y %, label side: r right, l left, b below, e below against the left edge; all jobs, upcoming jobs]
 const SHOWN = /*TOWN_PROJECTS*/[];
 const TOWNS = [
-  ['Lafayette', 66.1, 44.3, 'r', 21, 0], ['Louisville', 59.5, 49.5, 'l', 15, 0], ['Superior', 55.7, 57.4, 'l', 6, 3],
-  ['Erie', 73.5, 33.0, 'r', 3, 0], ['Boulder', 41.9, 39.2, 'l', 9, 5], ['Broomfield', 69.1, 57.3, 'r', 4, 0],
-  ['Gunbarrel', 54.0, 29.2, 'l', 9, 0], ['Westminster', 72.5, 70.0, 'l', 3, 0], ['Thornton', 87.8, 62.4, 'b', 4, 0],
+  ['Lafayette', 66.1, 44.3, 'r', 28, 0], ['Louisville', 59.5, 49.5, 'l', 15, 0], ['Superior', 55.7, 57.4, 'l', 6, 3],
+  ['Erie', 73.5, 33.0, 'r', 4, 0], ['Boulder', 41.9, 39.2, 'l', 14, 5], ['Broomfield', 69.1, 57.3, 'r', 6, 0],
+  ['Gunbarrel', 54.0, 29.2, 'l', 9, 0], ['Westminster', 72.5, 70.0, 'l', 4, 0], ['Thornton', 87.8, 62.4, 'b', 5, 0],
   ['Denver', 81.6, 94.6, 'l', 1, 0], ['Nederland', 6.0, 49.7, 'e', null, 0], ['Niwot', 56.6, 22.6, 'l', null, 0],
   ['Longmont', 65.2, 9.6, 'r', null, 0], ['Firestone', 87.5, 11.8, 'b', null, 0], ['Frederick', 88.2, 20.6, 'b', null, 0],
   ['Dacono', 89.7, 30.4, 'b', null, 0], ['Northglenn', 82.0, 73.0, 'l', null, 0], ['Arvada', 63.2, 77.4, 'l', null, 0],
