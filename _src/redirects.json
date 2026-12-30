@@ -121,7 +121,7 @@
  "/galleries/Bathroom-Renovations/": "baths",
  "/galleries/Kitchen-Renovations/": "kitchens",
  "/galleries/Whole-Home-Renovation/": "whole-home",
- "/reviews/": "index#reviews",
+ "/reviews/": "reviews",
  "/services/": "projects",
  "/services/basement-renovation/": "basements",
  "/services/bathroom-renovation/": "baths",
