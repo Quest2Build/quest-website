@@ -40,7 +40,7 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   Renamed: open-to-the-rafters.html (was vaulted-great-room), deck-with-landing.html (was two-level-deck).
 - Dec 30 2026: all project pages share one top (small label, title, details list, rounded photo). No "Back to ..." button and no
   Home / Projects / ... line on any page (Jim: it wastes the top space); the small label above the title links back.
-- Dec 30 2026: five homeowner-designed jobs added (two-tone-weave, gold-vein, emerald-wall, pebble-glass, cobalt-terracotta).
+- Dec 30 2026: homeowner-designed jobs added (two-tone-weave = kitchen and storm-gray = bath of one job, kept separate; gold-vein, emerald-wall, pebble-glass, cobalt-terracotta).
   Portrait before/after pairs on these use a taller frame (aspect-ratio 4 / 5 on div.ba). A new homeowner-designed project goes
   on its category page, Projects, and VisionKitchens or VisionBaths.
 - Town map on the Projects page ("Where we've built"): one pin per job, bunched around its town in a made-up pattern. Never place a pin
