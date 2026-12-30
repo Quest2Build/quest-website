@@ -420,7 +420,7 @@ class Component extends DCLogic {
       v.towns.push({ name: name, count: total, on: on ? 'true' : 'false', pick: pick, style: pos, label: name + ', ' + plural(total, 'job') });
       if (on) {
         v.list = shown;
-        v.townLine = more ? plural(total, 'job') + ' over the years' + (shown.length ? ', ' + shown.length + ' shown here' : '') : plural(shown.length, 'project');
+        v.townLine = more ? plural(total, 'job') + ' over the years' + (shown.length ? ', ' + plural(shown.length, 'project') + ' shown here' : '') : plural(shown.length, 'project');
       }
     });
     if (v.hasMore) v.pinWord = 'job';
