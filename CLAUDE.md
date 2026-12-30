@@ -36,6 +36,9 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   Menu "Reviews" and "Read all reviews" open the Google reviews (Jim prefers Google over a reviews page of our own). Baths order: The Spa House first, then Quiet White; Marble & Wood and Brass & Handmade Tile last.
   Hearth & Island is Whole Home only (not Kitchens or Baths).
   Renamed: open-to-the-rafters.html (was vaulted-great-room), deck-with-landing.html (was two-level-deck).
+- Dec 30 2026: all project pages share one top (breadcrumb, title, details list, rounded photo); no "Back to ..." button at the
+  top, the breadcrumb does that job. Reviews links use the Google Maps reviews page (full page, visible scroll bar), not
+  the Google Search pop-up.
 - Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
 
 ## Launch checklist (after Jim approves the preview)
