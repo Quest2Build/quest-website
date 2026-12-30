@@ -44,6 +44,7 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 .tm-box{position:relative;border-radius:18px;overflow:hidden;background:#F5F3EF;}
 .tm-box svg{display:block;width:100%;height:auto;}
 .tm-area{stroke:#FFFFFF;stroke-width:2;transition:fill .3s ease;}
+.tm-area[fill="none"]{stroke:none;}
 .tm-pin{cursor:pointer;stroke-width:1.6;}
 .tm-lab{position:absolute;font:inherit;font-size:15px;line-height:1;white-space:nowrap;color:#1F2328;background:rgba(255,255,255,.88);border:none;border-radius:999px;padding:7px 11px;min-height:28px;cursor:pointer;}
 .tm-lab:hover,.tm-lab[aria-pressed="true"]{background:#1F2328;color:#FFFFFF;}
@@ -405,7 +406,8 @@ class Component extends DCLogic {
       const built = Math.max(jobs || 0, shown.length);
       const total = built + (next || 0);
       const on = st.town === name;
-      v.fill[name.toLowerCase()] = on ? '#C9CEE6' : '#E6E1D8';
+      v.fill[name.toLowerCase()] = on ? '#C9CEE6' : !total && side === 'e' ? 'none' : '#E6E1D8';
+      if (!total && side === 'e') return; // out past the service area: only on the map while it has a job
       if (!total) { v.quiet.push({ name: name, style: 'left:' + x + '%;top:' + y + '%' }); return; }
       const pick = () => this.setState({ town: name });
       const more = built > shown.length;
