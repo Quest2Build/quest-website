@@ -119,10 +119,10 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 
 <div style="display: flex; flex-direction: column; gap: 14px;">
 <div class="ba">
-<img alt="The bath after" src="img/aa69cff3b6.jpg">
+<img alt="The tub after" src="img/aa69cff3b6.jpg">
 
 <div style="clip-path: inset(0 50% 0 0);" class="bl">
-<img alt="The bath before" src="img/5242b356c9.jpg">
+<img alt="The tub before" src="img/5242b356c9.jpg">
 
 </div>
 <div style="left: 50%;" class="hd"></div>
@@ -131,7 +131,26 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <input value="50" aria-label="Before and after slider" max="100" min="0" type="range">
 </div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">The bath</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">The tub</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="ba">
+<img alt="The vanity and shower after" src="img/8357e023c5.jpg">
+
+<div style="clip-path: inset(0 50% 0 0);" class="bl">
+<img alt="The vanity and shower before" src="img/6c40e7e0b5.jpg">
+
+</div>
+<div style="left: 50%;" class="hd"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">Before</span>
+<span style="position: absolute; right: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">After</span>
+<input value="50" aria-label="Before and after slider" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">The vanity and shower</span>
 <div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
 </div>
 </div>
@@ -262,10 +281,10 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 
 <div style="display: flex; flex-direction: column; gap: 14px;">
 <div class="ba">
-<img src="img/aa69cff3b6.jpg" alt="The bath after">
+<img src="img/aa69cff3b6.jpg" alt="The tub after">
 
 <div class="bl" style="clip-path: inset(0 {{clip0}}% 0 0);">
-<img src="img/5242b356c9.jpg" alt="The bath before">
+<img src="img/5242b356c9.jpg" alt="The tub before">
 
 </div>
 <div class="hd" style="left: {{pos0}}%;"></div>
@@ -274,8 +293,27 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <input type="range" min="0" max="100" value="{{pos0}}" onInput="{{slide0}}" onChange="{{slide0}}" aria-label="Before and after slider">
 </div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">The bath</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">The tub</span>
 <div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore0}}">Before</button><button type="button" onClick="{{showAfter0}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="ba">
+<img src="img/8357e023c5.jpg" alt="The vanity and shower after">
+
+<div class="bl" style="clip-path: inset(0 {{clip1}}% 0 0);">
+<img src="img/6c40e7e0b5.jpg" alt="The vanity and shower before">
+
+</div>
+<div class="hd" style="left: {{pos1}}%;"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">Before</span>
+<span style="position: absolute; right: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">After</span>
+<input type="range" min="0" max="100" value="{{pos1}}" onInput="{{slide1}}" onChange="{{slide1}}" aria-label="Before and after slider">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">The vanity and shower</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore1}}">Before</button><button type="button" onClick="{{showAfter1}}" style="border-left: none;">After</button></div>
 </div>
 </div>
 
@@ -328,7 +366,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#2E3A8C'; const st = this.state || {}; const base = { accent: accent, sideBand: this.props.sideBand ?? false, showHidden: this.props.showHidden ?? false, sideOpen: !!st.sideOpen, sideOpenStr: st.sideOpen ? 'true' : 'false', toggleSide: () => this.setState({ sideOpen: !st.sideOpen }), closeNav: () => this.setState({ sideOpen: false }) };
     const labels = ["Main view", "The tub", "The shower", "Shower niche", "Tub and vanity", "Chandelier over the tub", "Pebble shower floor"]; const n = labels.length; const open = (i) => () => this.setState({ lb: i });
-    const lbi = (st.lb === undefined || st.lb === null) ? -1 : st.lb; const ba = st.ba || {}; const np = 1;
+    const lbi = (st.lb === undefined || st.lb === null) ? -1 : st.lb; const ba = st.ba || {}; const np = 2;
     const out = { lbOpen: lbi >= 0, lb: { caption: (labels[Math.max(lbi,0)] || '') + ' · ' + (Math.max(lbi, 0) + 1) + ' / ' + n },
       lbClose: () => this.setState({ lb: -1 }), lbPrev: () => this.setState({ lb: (lbi - 1 + n) % n }), lbNext: () => this.setState({ lb: (lbi + 1) % n }) };
     for (let k = 0; k < n; k++) { out['open' + k] = open(k); out['lbIs' + k] = lbi === k; }
