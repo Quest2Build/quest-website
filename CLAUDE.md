@@ -1,6 +1,7 @@
 # Quest Construction website (questconstructionltd.com)
 
-Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch main, root).
+LIVE since Dec 30 2026 at https://questconstructionltd.com (GitHub Pages, branch main, root; CNAME file in repo,
+Enforce HTTPS on). The old preview address now forwards to the domain.
 
 ## How the site is built
 - Source pages: `_src/project/*.dc.html` — copied from the design mockup artifact
@@ -50,7 +51,10 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
   when they start). Counts of Dec 30 2026: 94 done or under way, 8 coming up. A project in a new town needs a TOWNS row (the build warns).
 - Photo adds: Jim drops pics and captions in the project; add them and tell him what changed.
 
-## Launch checklist (after Jim approves the preview)
+## Launch (switched Dec 30 2026)
+- GoDaddy now: A @ → 185.199.108/109/110/111.153, CNAME www → quest2build.github.io. Undo = A @ 34.150.148.237,
+  CNAME www → questconstructionltd.com (Topline), and remove the CNAME file. The padlock only issued after Jim
+  removed and re-saved the custom domain in GitHub Settings → Pages (a pushed CNAME file alone didn't start it).
 - Topline exit (answered Dec 2026): month-to-month, no contract, no exit fee. The phone and email on the site are
   Jim's own, not Topline's.
 - DNS: the domain stays in Jim's GoDaddy account; nameservers were never changed. Only two records point to Topline:
@@ -71,7 +75,6 @@ Live preview: https://quest2build.github.io/quest-website/ (GitHub Pages, branch
 - Footer hours (from old site): Mon–Sat 7:00am–5:00pm, Sunday closed. Phone 720-539-2079, quest2build@gmail.com,
   880 Sparta Drive, Lafayette, CO 80026 (his own — not Topline's).
 - Old Topline pages to redirect: Services, Galleries, Showcases, Reviews, Team, Blog.
-- Target: switch the domain before Christmas 2026 (week of Dec 21), once Jim approves the preview.
 - No client names/last names on the site; project nicknames + town only.
 - Partner-designed wording; no designer names.
 - Wording: Quest is "design + build" with partner designers (two contracts: client ↔ designer, client ↔ Quest).
