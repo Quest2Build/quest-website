@@ -67,6 +67,8 @@ const SCOPE_WORD = { Kitchens: 'Kitchen Remodel', Baths: 'Bathroom Remodel', Bas
   'Whole Home': 'Whole-Home Remodel', Decks: 'Deck', Additions: 'Addition', ADUs: 'ADU' };
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const unesc = (t) => String(t).replace(/&amp;/g, '&');
+// On phones the photo viewer uses the full width, with the arrows under the photo.
+const VIEWER_CSS = `\n<style>@media (max-width: 700px){[aria-label="Photo viewer"]{padding:84px 8px 130px !important;}[aria-label="Photo viewer"] .lbbtn:not([aria-label^="Close"]){top:auto !important;bottom:56px;transform:none !important;}}</style>`;
 const BUSINESS = {
   '@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': SITE + '#business',
   name: 'Quest Construction Ltd.', url: SITE, logo: SITE + 'img/logo.png', image: SITE + 'img/logo.png',
@@ -204,7 +206,7 @@ ${head}
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 ${helmet.trim()}
-<style>template{display:none}</style>
+<style>template{display:none}</style>${xdc.includes('aria-label="Photo viewer"') ? VIEWER_CSS : ''}
 </head>
 <body>
 <div id="dc-root">${pre}</div>
