@@ -39,6 +39,8 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 .ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#FFFFFF;transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.35);}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;}
 .batog button{font:inherit;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid #1F2328;background:transparent;color:#1F2328;}
+.ba.big{aspect-ratio:16 / 9;}
+@media (max-width: 700px){.ba.big{aspect-ratio:4 / 3;}}
 .lbbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#FFFFFF;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:22px;display:inline-flex;align-items:center;justify-content:center;}
 @media (prefers-reduced-motion: reduce){.imglink img,.vtile img,.zoomable img{transition:none;}}
 @media (max-width: 900px){.hw-hdr{display:none !important;}}
@@ -127,14 +129,14 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <div style="max-width: 1240px; margin: 0 auto;">
 <h2 style="margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px;">Before &amp; after</h2>
 <p style="margin: 0 0 36px; font-size: 17px; font-weight: 300; color: #3A3F45;">Drag across the photo, or tap Before and After.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 40px;">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px;">
 
 <div style="display: flex; flex-direction: column; gap: 14px;">
-<div class="ba">
-<img src="img/8938453874.jpg" alt="Wall removed after">
+<div class="ba big">
+<img src="img/7b6c4c59fe.jpg" alt="Wall removed after">
 
 <div class="bl" style="clip-path: inset(0 {{clip0}}% 0 0);">
-<img src="img/fb11410e52.jpg" alt="Wall removed before">
+<img src="img/f4f0ee5a69.jpg" alt="Wall removed before">
 
 </div>
 <div class="hd" style="left: {{pos0}}%;"></div>
@@ -149,11 +151,11 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 14px;">
-<div class="ba">
-<img src="img/c9bb1a8447.jpg" alt="The sink wall after">
+<div class="ba big">
+<img src="img/56bfcdec11.jpg" alt="The sink wall after">
 
 <div class="bl" style="clip-path: inset(0 {{clip1}}% 0 0);">
-<img src="img/dc4ff6d978.jpg" alt="The sink wall before">
+<img src="img/1300adf2e3.jpg" alt="The sink wall before">
 
 </div>
 <div class="hd" style="left: {{pos1}}%;"></div>
