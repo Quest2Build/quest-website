@@ -23,6 +23,15 @@ section img{border-radius:18px;}
 .zoomable{cursor:zoom-in;display:block;width:100%;padding:0;border:none;background:none;overflow:hidden;border-radius:18px;}
 .zoomable img{display:block;width:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.6,.2,1);}
 .zoomable:hover img{transform:scale(1.03);}
+.ba{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:3 / 2;background:#E6E1D8;user-select:none;}
+.ba img{border-radius:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ba .bl{position:absolute;inset:0;}
+.ba .hd{position:absolute;top:0;bottom:0;width:2px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none;}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;border-radius:50%;background:#FFFFFF;transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.35);}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;}
+.batog button{font:inherit;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 18px;min-height:44px;cursor:pointer;border:1px solid #1F2328;background:transparent;color:#1F2328;}
+.ba.big{aspect-ratio:16 / 9;}
+@media (max-width: 700px){.ba.big{aspect-ratio:4 / 3;}}
 .lbbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#FFFFFF;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:22px;display:inline-flex;align-items:center;justify-content:center;}
 .hfade{position:relative;aspect-ratio:16 / 9;background:#2A2E33;isolation:isolate;}
 .hfade img{position:absolute;inset:0;height:100%;border-radius:0;}
@@ -84,10 +93,49 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: #2E3A8C;">From start to finish</p>
 <h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 46px);">How it came together</h2>
 <h3 style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px;">The kitchen</h3>
+<p style="margin: 0 0 28px; font-size: 17px; font-weight: 300; color: #3A3F45;">Drag across the photo, or tap Before and After.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; margin-bottom: 56px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="ba big">
+<img alt="From the dining room after" src="img/5c18ab2a73.jpg">
+
+<div style="clip-path: inset(0 50% 0 0);" class="bl">
+<img alt="From the dining room before" src="img/accf0f9bbc.jpg">
+
+</div>
+<div style="left: 50%;" class="hd"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">Before</span>
+<span style="position: absolute; right: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">After</span>
+<input value="50" aria-label="Before and after: From the dining room" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">From the dining room</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="ba big">
+<img alt="From the breakfast area after" src="img/d09165e124.jpg">
+
+<div style="clip-path: inset(0 50% 0 0);" class="bl">
+<img alt="From the breakfast area before" src="img/26a1f3d3bf.jpg">
+
+</div>
+<div style="left: 50%;" class="hd"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">Before</span>
+<span style="position: absolute; right: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">After</span>
+<input value="50" aria-label="Before and after: From the breakfast area" max="100" min="0" type="range">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">From the breakfast area</span>
+<div style="display: flex;" aria-label="Compare before and after" role="group" class="batog"><button type="button">Before</button><button style="border-left: none;" type="button">After</button></div>
+</div>
+</div>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-bottom: 64px;">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button aria-label="Enlarge photo: Kitchen before" class="zoomable" type="button"><img style="aspect-ratio: 4 / 3;" alt="The kitchen before: honey oak cabinets" src="img/0fbdb1a1fd.jpg"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #2E3A8C;">1</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">Before</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button aria-label="Enlarge photo: Wall opened up" class="zoomable" type="button"><img style="aspect-ratio: 4 / 3; object-position: 50% 30%;" alt="The wall opened up during construction" src="img/2158181292.jpg"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #2E3A8C;">2</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button aria-label="Enlarge photo: Walnut wall and island" class="zoomable" type="button"><img style="aspect-ratio: 4 / 3;" alt="The finished kitchen, with the wall gone and a long center island" src="img/b-e1fed4e877.jpg"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #2E3A8C;">3</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">After</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button aria-label="Enlarge photo: Wall opened up, from the dining room" class="zoomable" type="button"><img style="aspect-ratio: 4 / 3; object-position: 50% 50%;" alt="The wall opened up, seen from the dining room" src="img/80c8d6e9fc.jpg"></button><figcaption style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button aria-label="Enlarge photo: Wall opened up, from the kitchen" class="zoomable" type="button"><img style="aspect-ratio: 4 / 3; object-position: 50% 30%;" alt="The wall opened up, seen from the kitchen" src="img/2158181292.jpg"></button><figcaption style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</figcaption></figure>
 </div>
 <h3 style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px;">The staircase</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-bottom: 64px;">
@@ -210,16 +258,55 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: {{accent}};">From start to finish</p>
 <h2 style="margin: 0 0 40px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(32px, 3.6vw, 46px);">How it came together</h2>
 <h3 style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px;">The kitchen</h3>
+<p style="margin: 0 0 28px; font-size: 17px; font-weight: 300; color: #3A3F45;">Drag across the photo, or tap Before and After.</p>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; margin-bottom: 56px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="ba big">
+<img src="img/5c18ab2a73.jpg" alt="From the dining room after">
+
+<div class="bl" style="clip-path: inset(0 {{clip0}}% 0 0);">
+<img src="img/accf0f9bbc.jpg" alt="From the dining room before">
+
+</div>
+<div class="hd" style="left: {{pos0}}%;"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">Before</span>
+<span style="position: absolute; right: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">After</span>
+<input type="range" min="0" max="100" value="{{pos0}}" onInput="{{slide0}}" onChange="{{slide0}}" aria-label="Before and after: From the dining room">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">From the dining room</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore0}}">Before</button><button type="button" onClick="{{showAfter0}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="ba big">
+<img src="img/d09165e124.jpg" alt="From the breakfast area after">
+
+<div class="bl" style="clip-path: inset(0 {{clip1}}% 0 0);">
+<img src="img/26a1f3d3bf.jpg" alt="From the breakfast area before">
+
+</div>
+<div class="hd" style="left: {{pos1}}%;"></div>
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">Before</span>
+<span style="position: absolute; right: 14px; top: 14px; background: rgba(20,22,25,.7); color: #FFFFFF; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 7px 12px; pointer-events: none;">After</span>
+<input type="range" min="0" max="100" value="{{pos1}}" onInput="{{slide1}}" onChange="{{slide1}}" aria-label="Before and after: From the breakfast area">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px;">From the breakfast area</span>
+<div class="batog" role="group" aria-label="Compare before and after" style="display: flex;"><button type="button" onClick="{{showBefore1}}">Before</button><button type="button" onClick="{{showAfter1}}" style="border-left: none;">After</button></div>
+</div>
+</div>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-bottom: 64px;">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open3}}" aria-label="Enlarge photo: Kitchen before"><img src="img/0fbdb1a1fd.jpg" alt="The kitchen before: honey oak cabinets" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">1</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">Before</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open4}}" aria-label="Enlarge photo: Wall opened up"><img src="img/2158181292.jpg" alt="The wall opened up during construction" style="aspect-ratio: 4 / 3; object-position: 50% 30%;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">2</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open1}}" aria-label="Enlarge photo: Walnut wall and island"><img src="img/b-e1fed4e877.jpg" alt="The finished kitchen, with the wall gone and a long center island" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">3</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">After</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open5}}" aria-label="Enlarge photo: Wall opened up, from the dining room"><img src="img/80c8d6e9fc.jpg" alt="The wall opened up, seen from the dining room" style="aspect-ratio: 4 / 3; object-position: 50% 50%;"></button><figcaption style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open6}}" aria-label="Enlarge photo: Wall opened up, from the kitchen"><img src="img/2158181292.jpg" alt="The wall opened up, seen from the kitchen" style="aspect-ratio: 4 / 3; object-position: 50% 30%;"></button><figcaption style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</figcaption></figure>
 </div>
 <h3 style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px;">The staircase</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-bottom: 64px;">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open5}}" aria-label="Enlarge photo: Staircase before"><img src="img/b-232a050e14.jpg" alt="Curved stairs down to bare plywood" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">1</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">Before</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open6}}" aria-label="Enlarge photo: New oak treads"><img src="img/b-1140c5fa81.jpg" alt="New oak treads going on" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">2</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</span></figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open7}}" aria-label="Enlarge photo: Finished staircase"><img src="img/b-179c0783e3.jpg" alt="The finished curved staircase" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">3</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">After</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open7}}" aria-label="Enlarge photo: Staircase before"><img src="img/b-232a050e14.jpg" alt="Curved stairs down to bare plywood" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">1</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">Before</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open8}}" aria-label="Enlarge photo: New oak treads"><img src="img/b-1140c5fa81.jpg" alt="New oak treads going on" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">2</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">During</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px;"><button type="button" class="zoomable" onClick="{{open9}}" aria-label="Enlarge photo: Finished staircase"><img src="img/b-179c0783e3.jpg" alt="The finished curved staircase" style="aspect-ratio: 4 / 3;"></button><figcaption style="display: flex; gap: 10px; align-items: baseline;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: {{accent}};">3</span><span style="font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #5A5F66;">After</span></figcaption></figure>
 </div>
 </div>
 </div>
@@ -228,10 +315,10 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <section style="position: relative; padding: 96px 32px;">
 <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="position: absolute; left: 0; top: -63px; width: 100%; height: 64px; display: block; pointer-events: none;"><path d="M0,50 C480,90 960,0 1440,30 L1440,80 L0,80 Z" fill="#FFFFFF"></path></svg>
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
-<button type="button" class="zoomable" onClick="{{open7}}" aria-label="Enlarge photo: Finished staircase"><img src="img/b-179c0783e3.jpg" alt="Curved staircase with oak treads and a dark rail, seen from above" style="aspect-ratio: 16 / 9;"></button>
+<button type="button" class="zoomable" onClick="{{open9}}" aria-label="Enlarge photo: Finished staircase"><img src="img/b-179c0783e3.jpg" alt="Curved staircase with oak treads and a dark rail, seen from above" style="aspect-ratio: 16 / 9;"></button>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px;">
-<button type="button" class="zoomable" onClick="{{open8}}" aria-label="Enlarge photo: Staircase from below"><img src="img/b-246e2c4be0.jpg" alt="Finished curved staircase from below" style="aspect-ratio: 3 / 4;"></button>
-<button type="button" class="zoomable" onClick="{{open9}}" aria-label="Enlarge photo: Living room to kitchen"><img src="img/b-de94e3dfaa.jpg" alt="Open floor plan from the living room through to the kitchen" style="aspect-ratio: 3 / 4;"></button>
+<button type="button" class="zoomable" onClick="{{open10}}" aria-label="Enlarge photo: Staircase from below"><img src="img/b-246e2c4be0.jpg" alt="Finished curved staircase from below" style="aspect-ratio: 3 / 4;"></button>
+<button type="button" class="zoomable" onClick="{{open11}}" aria-label="Enlarge photo: Living room to kitchen"><img src="img/b-de94e3dfaa.jpg" alt="Open floor plan from the living room through to the kitchen" style="aspect-ratio: 3 / 4;"></button>
 </div>
 </div>
 </section>
@@ -241,7 +328,7 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <button type="button" class="lbbtn" onClick="{{lbClose}}" aria-label="Close photo viewer" style="position: absolute; top: 20px; right: 24px;">×</button>
 <button type="button" class="lbbtn" onClick="{{lbPrev}}" aria-label="Previous photo" style="position: absolute; left: 24px; top: 50%; transform: translateY(-50%);">‹</button>
 <button type="button" class="lbbtn" onClick="{{lbNext}}" aria-label="Next photo" style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%);">›</button>
-<sc-if value="{{lbIs0}}" hint-placeholder-val="{{ false }}"><img src="img/b-417c1c5990.jpg" alt="Long kitchen island with a walnut table extension and white cabinetry" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs1}}" hint-placeholder-val="{{ false }}"><img src="img/b-e1fed4e877.jpg" alt="Long white kitchen with a walnut plank wall, floating shelves and a center island" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs2}}" hint-placeholder-val="{{ false }}"><img src="img/b-0aabea5d87.jpg" alt="The finished kitchen with a walnut island top" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs3}}" hint-placeholder-val="{{ false }}"><img src="img/0fbdb1a1fd.jpg" alt="The kitchen before: honey oak cabinets" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs4}}" hint-placeholder-val="{{ false }}"><img src="img/2158181292.jpg" alt="The wall opened up during construction" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs5}}" hint-placeholder-val="{{ false }}"><img src="img/b-232a050e14.jpg" alt="Curved stairs down to bare plywood" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs6}}" hint-placeholder-val="{{ false }}"><img src="img/b-1140c5fa81.jpg" alt="New oak treads going on" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs7}}" hint-placeholder-val="{{ false }}"><img src="img/b-179c0783e3.jpg" alt="The finished curved staircase" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs8}}" hint-placeholder-val="{{ false }}"><img src="img/b-246e2c4be0.jpg" alt="Finished curved staircase from below" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs9}}" hint-placeholder-val="{{ false }}"><img src="img/b-de94e3dfaa.jpg" alt="Open floor plan from the living room through to the kitchen" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if>
+<sc-if value="{{lbIs0}}" hint-placeholder-val="{{ false }}"><img src="img/b-417c1c5990.jpg" alt="Long kitchen island with a walnut table extension and white cabinetry" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs1}}" hint-placeholder-val="{{ false }}"><img src="img/b-e1fed4e877.jpg" alt="Long white kitchen with a walnut plank wall, floating shelves and a center island" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs2}}" hint-placeholder-val="{{ false }}"><img src="img/b-0aabea5d87.jpg" alt="The finished kitchen with a walnut island top" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs3}}" hint-placeholder-val="{{ false }}"><img src="img/dd0f37c7d4.jpg" alt="The dining room before, with a small doorway to the kitchen" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs4}}" hint-placeholder-val="{{ false }}"><img src="img/0fbdb1a1fd.jpg" alt="The kitchen before: honey oak cabinets" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs5}}" hint-placeholder-val="{{ false }}"><img src="img/80c8d6e9fc.jpg" alt="The wall opened up, seen from the dining room" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs6}}" hint-placeholder-val="{{ false }}"><img src="img/2158181292.jpg" alt="The wall opened up, seen from the kitchen" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs7}}" hint-placeholder-val="{{ false }}"><img src="img/b-232a050e14.jpg" alt="Curved stairs down to bare plywood" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs8}}" hint-placeholder-val="{{ false }}"><img src="img/b-1140c5fa81.jpg" alt="New oak treads going on" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs9}}" hint-placeholder-val="{{ false }}"><img src="img/b-179c0783e3.jpg" alt="The finished curved staircase" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs10}}" hint-placeholder-val="{{ false }}"><img src="img/b-246e2c4be0.jpg" alt="Finished curved staircase from below" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if><sc-if value="{{lbIs11}}" hint-placeholder-val="{{ false }}"><img src="img/b-de94e3dfaa.jpg" alt="Open floor plan from the living room through to the kitchen" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"></sc-if>
 <p style="position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; color: #D5D8DC; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;">{{lb.caption}}</p>
 </div>
 </sc-if>
@@ -271,7 +358,7 @@ a{color:#1F2328;}a:hover{color:#5A5F66;}
 <script>
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { lb: -1, slide: 0, prev: -1, kick: false }; }
+  constructor(props) { super(props); this.state = { lb: -1, slide: 0, prev: -1, kick: false, ba: {} }; }
   // Main photo: same slow zoom and cross-fade as the home page's top photos. Waits while the photo viewer is open.
   componentDidMount() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -288,7 +375,7 @@ class Component extends DCLogic {
   componentWillUnmount() { clearTimeout(this._kickTimer); clearTimeout(this._slideTimer); }
   renderVals() {
     const st = this.state;
-    const labels = ['Main view', 'Walnut wall and island', 'Walnut island top', 'Kitchen before', 'Wall opened up', 'Staircase before', 'New oak treads', 'Finished staircase', 'Staircase from below', 'Living room to kitchen']; const n = labels.length; const lbi = st.lb;
+    const labels = ['Main view', 'Walnut wall and island', 'Walnut island top', 'Dining room before', 'Kitchen before', 'Wall opened up, from the dining room', 'Wall opened up, from the kitchen', 'Staircase before', 'New oak treads', 'Finished staircase', 'Staircase from below', 'Living room to kitchen']; const n = labels.length; const lbi = st.lb;
     const hero = [
       { src: 'img/b-417c1c5990.jpg', alt: 'Long kitchen island with a walnut table extension and white cabinetry', origin: '45% 50%', zoom: 1.12, secs: 8.6 },
       { src: 'img/b-e1fed4e877.jpg', alt: 'Long white kitchen with a walnut plank wall, floating shelves and a center island', origin: '50% 40%', zoom: 1.45, secs: 8.1 },
@@ -306,6 +393,10 @@ class Component extends DCLogic {
       lbClose: () => this.setState({ lb: -1 }), lbPrev: () => this.setState({ lb: (lbi - 1 + n) % n }), lbNext: () => this.setState({ lb: (lbi + 1) % n })
     };
     for (let k = 0; k < n; k++) { out['open' + k] = () => this.setState({ lb: k }); out['lbIs' + k] = lbi === k; }
+    const ba = st.ba || {}; const np = 2;
+    for (let i = 0; i < np; i++) { const pos = (ba[i] === undefined) ? 50 : ba[i]; const set = (v) => this.setState({ ba: Object.assign({}, this.state.ba, { [i]: v }) });
+      out['pos' + i] = pos; out['clip' + i] = 100 - pos; out['slide' + i] = (ev) => { const v = Number(ev && ev.target ? ev.target.value : 50); set(isNaN(v) ? 50 : v); };
+      out['showBefore' + i] = () => set(100); out['showAfter' + i] = () => set(0); }
     return out;
   }
 }
