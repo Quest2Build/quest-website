@@ -18,6 +18,7 @@ Enforce HTTPS on). The old preview address now forwards to the domain.
   (blobs mapped in `img/blobs.json`; logo = img/logo.png; favicon/apple-touch-icon made from it).
 - Footer on every page has Contact, Hours and Areas we serve (main towns incl. Gunbarrel first). This was added
   directly to the `_src/project/*.dc.html` sources (div.q-info), so re-copying a page from the mockup drops it.
+- Footer Contact block also links to our Instagram (quest_construction_ltd), added Dec 31 2026; also in the business JSON-LD (sameAs).
 - Contact form posts to Web3Forms (api.web3forms.com/submit, public access key in Contact.dc.html, delivers to
   quest2build@gmail.com). 20s timeout; on failure it shows phone/email. FormSubmit was dropped (it hung).
 - Search basics (Dec 17): build.mjs writes town-focused titles/descriptions (hand-written SEO map for main pages;

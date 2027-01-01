@@ -77,6 +77,7 @@ const BUSINESS = {
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '17:00' }],
   areaServed: ['Lafayette', 'Louisville', 'Superior', 'Erie', 'Boulder', 'Broomfield', 'Gunbarrel', 'Niwot', 'Westminster', 'Thornton',
     'Northglenn', 'Frederick', 'Firestone', 'Dacono', 'Longmont', 'Arvada'].map((n) => ({ '@type': 'City', name: n + ', CO' })),
+  sameAs: ['https://www.instagram.com/quest_construction_ltd/'],
 };
 const sitemap = [];
 const blobMap = JSON.parse(fs.existsSync(path.join(OUT, 'img/blobs.json')) ? fs.readFileSync(path.join(OUT, 'img/blobs.json'), 'utf8') : '{}');
